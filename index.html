@@ -1,0 +1,2431 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Rupa's APPSC Group 2 & EO Prep Suite (EN / తెలుగు)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Telugu', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              800: '#1e3a8a',
+              900: '#1B365D',
+              950: '#0f1f38',
+            },
+            saffron: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#D97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Inter', 'Noto Sans Telugu', sans-serif; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    .hud-glow { text-shadow: 0 0 28px rgba(217, 119, 6, 0.45); }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
+    .mic-listening { animation: pulseRing 1.5s infinite; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col selection:bg-amber-500/30">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#1B365D] to-[#D97706] flex items-center justify-center text-white font-extrabold text-sm shadow-md shrink-0">
+          R
+        </div>
+        <div class="truncate">
+          <h1 id="hdr-title" class="font-bold text-sm sm:text-base leading-tight tracking-tight truncate">Rupa's APPSC Prep</h1>
+          <p id="hdr-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate">Group 2 & EO • 75-Day Coach</p>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl">
+        <button onclick="switchTab('today')" data-nav="today" id="dnav-today" class="nav-btn px-3.5 py-2 rounded-lg text-xs font-bold transition">Today & Coach</button>
+        <button onclick="switchTab('plan')" data-nav="plan" id="dnav-plan" class="nav-btn px-3.5 py-2 rounded-lg text-xs font-bold transition">75-Day Plan</button>
+        <button onclick="switchTab('mocks')" data-nav="mocks" id="dnav-mocks" class="nav-btn px-3.5 py-2 rounded-lg text-xs font-bold transition">Mock Tests</button>
+        <button onclick="switchTab('books')" data-nav="books" id="dnav-books" class="nav-btn px-3.5 py-2 rounded-lg text-xs font-bold transition">Books & HUD</button>
+      </nav>
+
+      <!-- Quick Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Bilingual Toggle -->
+        <button onclick="toggleLanguage()" id="lang-toggle-btn" title="Switch English / Telugu" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow-sm transition">
+          తెలుగు
+        </button>
+
+        <!-- Save App -->
+        <button onclick="downloadAppFile()" title="Download HTML file to phone" class="flex items-center gap-1 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span id="btn-save-lbl" class="hidden sm:inline">Save App</span>
+        </button>
+
+        <!-- Live HUD -->
+        <button onclick="openHUD()" title="Launch Always-On Screen HUD" class="flex items-center gap-1 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <span id="btn-hud-lbl" class="hidden sm:inline">HUD</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button onclick="toggleTheme()" title="Toggle Light/Dark Mode" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 pt-4 pb-28 lg:pb-12">
+
+    <!-- ==================== TAB 1: TODAY, RUPA'S WELCOME & VOICE COACH ==================== -->
+    <section id="tab-today" class="tab-panel space-y-5">
+
+      <!-- RUPA'S DAILY PERSONALIZED WELCOME & PROGRESS REMINDER BANNER -->
+      <div class="bg-gradient-to-br from-[#1B365D] via-[#162b4d] to-[#0f1f38] text-white rounded-2xl p-5 sm:p-6 shadow-lg border border-slate-700/70 relative overflow-hidden">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="welcome-badge" class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-bold">Daily Study Reminder</span>
+              <span id="welcome-date-pill" class="text-xs text-slate-300 font-medium"></span>
+            </div>
+            <h2 id="welcome-greeting" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">Welcome back, Rupa!</h2>
+            <p id="welcome-progress-msg" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+          </div>
+
+          <!-- Voice Interactive Controls -->
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
+            <button onclick="speakDailyBriefing()" id="btn-speak-briefing" class="flex items-center gap-2 px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition">
+              <span>🔊</span>
+              <span id="lbl-speak-briefing">Speak Briefing</span>
+            </button>
+            <button onclick="stopSpeaking()" class="p-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition" title="Stop Voice">
+              ⏹
+            </button>
+            <button onclick="toggleVoiceRecognition()" id="btn-voice-mic" class="flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow-md transition">
+              <span>🎙️</span>
+              <span id="lbl-voice-mic">Voice Command</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Voice Transcript & Quick Voice Prompts -->
+        <div class="mt-4 pt-3.5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div id="voice-status-bar" class="text-xs text-amber-300 font-medium flex items-center gap-2">
+            <span>💬</span>
+            <span id="voice-transcript-text">Tap "Speak Briefing" for today's reminder or "Voice Command" to speak.</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="handleVoiceIntent('progress')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold transition" id="chip-progress">"My Progress"</button>
+            <button onclick="handleVoiceIntent('today')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold transition" id="chip-today">"Today's Plan"</button>
+            <button onclick="handleVoiceIntent('strategy')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold transition" id="chip-strategy">"Strategy Tip"</button>
+            <button onclick="handleVoiceIntent('timer')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold transition" id="chip-timer">"Start Timer"</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- DYNAMIC STRATEGY & REVISION ADVISOR CARD -->
+      <div class="bg-white dark:bg-slate-900 border border-amber-500/30 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold text-sm">🧭</span>
+            <h3 id="strategy-card-title" class="font-extrabold text-sm sm:text-base">Rupa's Adaptive Strategy & Review Coach</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="strategy-pace-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">On Track</span>
+            <button onclick="nextStrategyTip()" id="btn-next-tip" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">Next Tip ↻</button>
+            <button onclick="speakCurrentStrategy()" class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-400 text-xs font-bold transition" title="Listen to Strategy">🔊</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+            <div id="strat-phase-heading" class="text-[11px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-1">Current Phase Strategy</div>
+            <p id="strat-phase-body" class="text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+            <div id="strat-review-heading" class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">Active Recall & Revision Rule</div>
+            <p id="strat-review-body" class="text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top KPI Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span id="lbl-kpi-progress" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">75-Day Progress</span>
+            <span id="kpi-pct" class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">0%</span>
+          </div>
+          <div class="mt-2 flex items-baseline gap-1.5">
+            <span id="kpi-days" class="text-2xl font-extrabold font-mono">0</span>
+            <span id="lbl-kpi-days-sub" class="text-xs text-slate-500">/ 75 Days</span>
+          </div>
+          <div class="mt-2.5 w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+            <div id="kpi-bar" class="bg-gradient-to-r from-[#1B365D] to-[#D97706] h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+          <span id="lbl-kpi-hours" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Study Hours</span>
+          <div class="mt-2 flex items-baseline gap-1.5">
+            <span id="kpi-hours" class="text-2xl font-extrabold font-mono text-emerald-600 dark:text-emerald-400">0.0</span>
+            <span class="text-xs text-slate-500">/ 223.5 hrs</span>
+          </div>
+          <p id="lbl-kpi-hours-sub" class="mt-2 text-[11px] text-slate-500 dark:text-slate-400">1.5h Day 1 + 3h × 74 days</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+          <span id="lbl-kpi-streak" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Active Streak</span>
+          <div class="mt-2 flex items-baseline gap-1.5">
+            <span id="kpi-streak" class="text-2xl font-extrabold font-mono text-amber-600 dark:text-amber-400">0</span>
+            <span id="lbl-kpi-streak-unit" class="text-xs text-slate-500">Days</span>
+          </div>
+          <p id="lbl-kpi-streak-sub" class="mt-2 text-[11px] text-slate-500 dark:text-slate-400">Consecutive days done</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+          <span id="lbl-kpi-countdown" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Exam Countdown</span>
+          <div class="mt-2 flex items-baseline gap-1.5">
+            <span id="kpi-countdown" class="text-2xl font-extrabold font-mono text-sky-600 dark:text-sky-400">--</span>
+            <span id="lbl-kpi-countdown-unit" class="text-xs text-slate-500">Days to Feb 21</span>
+          </div>
+          <p id="lbl-kpi-countdown-sub" class="mt-2 text-[11px] text-slate-500 dark:text-slate-400">Group 2 Prelims Target</p>
+        </div>
+      </div>
+
+      <!-- Day Selector + Today's Focus Card + Timer -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Left 2 Cols: Today's Schedule Details -->
+        <div class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+              <div class="flex items-center gap-2">
+                <button onclick="changeSelectedDay(-1)" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-sm">◀</button>
+                <select id="day-selector" onchange="selectDay(Number(this.value))" class="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-500"></select>
+                <button onclick="changeSelectedDay(1)" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-sm">▶</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="speakSelectedDayPlan()" class="p-2 rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-400 hover:bg-amber-500/25 text-xs font-bold" title="Read Day Plan Aloud">🔊</button>
+                <span id="today-duration-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#1B365D] text-white">3.0 Hours</span>
+                <button id="today-complete-btn" onclick="toggleCurrentDayComplete()" class="px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm">
+                  Mark Completed
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-4 space-y-4">
+              <div>
+                <span id="lbl-subjects-covered" class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Subjects to be Covered</span>
+                <h2 id="today-subjects" class="text-lg sm:text-xl font-extrabold mt-1 leading-snug"></h2>
+              </div>
+
+              <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 rounded-xl p-4">
+                <span id="lbl-topics-breakdown" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Topics Breakdown</span>
+                <div id="today-topics" class="mt-2 space-y-2 text-sm leading-relaxed"></div>
+              </div>
+
+              <div class="flex items-start gap-2.5 bg-amber-500/10 border border-amber-500/25 rounded-xl p-3.5">
+                <span class="text-amber-600 dark:text-amber-400 font-bold text-sm mt-0.5">★</span>
+                <div>
+                  <span id="lbl-target-remarks" class="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Target & Remarks</span>
+                  <p id="today-remarks" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 mt-0.5"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Personal Notes for Selected Day -->
+          <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800">
+            <label id="lbl-day-note" for="day-note-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Rupa's Revision / Error Note for this Day</label>
+            <div class="flex gap-2">
+              <input id="day-note-input" type="text" placeholder="Log weak facts, formulas, or Act sections..." class="flex-1 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <button onclick="saveDayNote()" id="btn-save-note" class="px-4 py-2 rounded-xl bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs font-bold transition">Save</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Col: Focus Block Timer -->
+        <div class="bg-gradient-to-b from-[#1B365D] to-[#0f1f38] text-white rounded-2xl p-5 shadow-md flex flex-col justify-between border border-slate-700/60">
+          <div>
+            <div class="flex items-center justify-between">
+              <span id="lbl-timer-title" class="text-xs font-bold uppercase tracking-wider text-amber-400">Study Block Timer</span>
+              <span id="timer-block-label" class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 font-semibold">Block 1: GS (90m)</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-1.5 mt-4">
+              <button onclick="setTimerPreset(90, 'Block 1: GS (90m)')" class="py-2 px-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition">90m GS</button>
+              <button onclick="setTimerPreset(60, 'Block 2: EO-II (60m)')" class="py-2 px-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition">60m EO</button>
+              <button onclick="setTimerPreset(30, 'Block 3: Apt/CA (30m)')" class="py-2 px-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition">30m Apt</button>
+            </div>
+
+            <div class="my-7 text-center">
+              <div id="timer-display" class="font-mono text-5xl sm:text-6xl font-extrabold tracking-tight text-white hud-glow">90:00</div>
+              <p id="timer-status-text" class="text-xs text-slate-300 mt-2">Ready to start focused study</p>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="grid grid-cols-2 gap-2.5">
+              <button id="timer-start-btn" onclick="toggleTimer()" class="py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow transition">
+                Start Timer
+              </button>
+              <button id="timer-reset-btn" onclick="resetTimer()" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition">
+                Reset
+              </button>
+            </div>
+            <button onclick="openHUD()" id="btn-open-hud-card" class="w-full py-2.5 rounded-xl border border-amber-400/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 text-xs font-bold transition flex items-center justify-center gap-2">
+              <span>🖥️</span> Open Full-Screen Always-On HUD
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 75-DAY SCHEDULE ==================== -->
+    <section id="tab-plan" class="tab-panel hidden space-y-4">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="flex-1 relative">
+          <input id="plan-search" type="text" oninput="renderPlanList()" placeholder="Search Day, Subject, Ramayanam, Act 30/1987, AP Geography..." class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl pl-9 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+        <div class="flex gap-2">
+          <select id="plan-filter" onchange="renderPlanList()" class="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs font-bold">
+            <option value="all" id="opt-all">All 75 Days</option>
+            <option value="pending" id="opt-pending">Pending Only</option>
+            <option value="completed" id="opt-completed">Completed Only</option>
+            <option value="phase1" id="opt-phase1">Phase 1 (Days 1–25)</option>
+            <option value="phase2" id="opt-phase2">Phase 2 (Days 26–50)</option>
+            <option value="phase3" id="opt-phase3">Phase 3 (Days 51–75)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="plan-list" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 3: MOCK TESTS ==================== -->
+    <section id="tab-mocks" class="tab-panel hidden space-y-5">
+      <div id="mock-hub" class="space-y-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 id="mock-hub-title" class="text-lg font-extrabold">APPSC Negative-Marking Mock Suite</h2>
+            <p id="mock-hub-sub" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Official Marking Scheme: <span class="text-emerald-600 dark:text-emerald-400 font-bold">+1.00</span> Correct &bull; <span class="text-rose-600 dark:text-rose-400 font-bold">-0.33</span> Wrong (1/3rd Penalty) &bull; <span class="font-semibold">0</span> Unattempted</p>
+          </div>
+          <div class="flex items-center gap-3 bg-slate-100 dark:bg-slate-800 px-4 py-2.5 rounded-xl">
+            <div>
+              <div id="lbl-tests-attempted" class="text-[11px] uppercase font-bold text-slate-500">Tests Attempted</div>
+              <div id="mock-attempted-count" class="text-lg font-extrabold font-mono">0 / 6</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="mock-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Active Mock Test Engine View -->
+      <div id="mock-runner" class="hidden space-y-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3 sticky top-16 z-20">
+          <div>
+            <span id="runner-title" class="font-extrabold text-sm sm:text-base">Mock Test</span>
+            <p id="runner-progress-text" class="text-xs text-slate-500">Question 1 of 20</p>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <button onclick="speakCurrentMockQuestion()" class="p-2 rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-400 text-xs font-bold" title="Read Question Aloud">🔊</button>
+            <div class="px-3 py-1.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400 font-mono font-extrabold text-sm" id="runner-timer">20:00</div>
+            <button onclick="submitMockTest()" id="btn-submit-mock" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow transition">Submit Test</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
+          <div class="lg:col-span-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex flex-col justify-between min-h-[340px]">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span id="q-tag" class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-400 text-xs font-bold">Subject</span>
+                <button onclick="clearCurrentResponse()" id="btn-clear-resp" class="text-xs font-semibold text-slate-500 hover:text-rose-500">Clear Response</button>
+              </div>
+              <h3 id="q-text" class="text-base sm:text-lg font-bold leading-relaxed"></h3>
+              <div id="q-options" class="mt-5 space-y-2.5"></div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <button onclick="prevQuestion()" id="btn-prev-q" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold">← Previous</button>
+              <button onclick="nextQuestion()" id="btn-next-q" class="px-4 py-2.5 rounded-xl bg-[#1B365D] hover:bg-blue-900 text-white text-xs font-bold">Next →</button>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+            <h4 id="lbl-q-palette" class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Question Palette</h4>
+            <div id="q-palette" class="grid grid-cols-5 gap-2"></div>
+            <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 space-y-1.5 text-[11px] text-slate-500">
+              <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> <span id="lbl-pal-ans">Answered</span></div>
+              <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-800 inline-block"></span> <span id="lbl-pal-unans">Unanswered</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mock Results & Review View -->
+      <div id="mock-results" class="hidden space-y-5">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+            <div>
+              <span id="lbl-res-badge" class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Rupa's Scorecard & Negative Marking Audit</span>
+              <h2 id="res-title" class="text-xl font-extrabold mt-1">Mock Test Result</h2>
+            </div>
+            <button onclick="closeMockResults()" id="btn-back-mocks" class="px-4 py-2 rounded-xl bg-slate-800 dark:bg-slate-700 text-white text-xs font-bold">← Back to All Mocks</button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-5">
+            <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30">
+              <div id="lbl-res-net" class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Net Score</div>
+              <div id="res-net" class="text-2xl font-extrabold font-mono mt-1">0.00</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+              <div id="lbl-res-corr" class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Correct (+1)</div>
+              <div id="res-correct" class="text-2xl font-extrabold font-mono mt-1 text-emerald-600 dark:text-emerald-400">0</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30">
+              <div id="lbl-res-wrong" class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">Wrong (-0.33)</div>
+              <div id="res-wrong" class="text-2xl font-extrabold font-mono mt-1 text-rose-600 dark:text-rose-400">0</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800">
+              <div id="lbl-res-skip" class="text-[11px] font-bold uppercase text-slate-500">Skipped (0)</div>
+              <div id="res-skipped" class="text-2xl font-extrabold font-mono mt-1">0</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-sky-500/10 border border-sky-500/30 col-span-2 sm:col-span-1">
+              <div id="lbl-res-acc" class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">Accuracy</div>
+              <div id="res-acc" class="text-2xl font-extrabold font-mono mt-1 text-sky-600 dark:text-sky-400">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="res-explanations" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: BOOKS & ALWAYS-ON HUD ==================== -->
+    <section id="tab-books" class="tab-panel hidden space-y-6">
+      <div class="bg-gradient-to-r from-[#1B365D] via-[#162c4d] to-[#D97706] text-white rounded-2xl p-6 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <span id="lbl-hud-banner-tag" class="px-2.5 py-0.5 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider">Desk / Mobile Stand Mode</span>
+          <h2 id="lbl-hud-banner-title" class="text-xl font-extrabold mt-2">Rupa's Always-On Preparation Reminder HUD</h2>
+          <p id="lbl-hud-banner-sub" class="text-xs sm:text-sm text-slate-200 mt-1 max-w-xl">Keep your phone or monitor awake on your study desk with a live clock, today's syllabus targets, voice reminders, completion percentage, and active block countdown.</p>
+        </div>
+        <button onclick="openHUD()" id="btn-launch-hud-books" class="px-5 py-3 rounded-xl bg-white text-slate-950 hover:bg-amber-50 font-extrabold text-sm shadow-lg transition shrink-0">
+          Launch Live Screen HUD
+        </button>
+      </div>
+
+      <div>
+        <h3 id="lbl-books-heading" class="text-lg font-extrabold mb-3">Recommended Standard Books & Sources</h3>
+        <div id="books-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE BOTTOM NAVIGATION BAR -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 grid grid-cols-4 h-16 px-1">
+    <button onclick="switchTab('today')" data-nav="today" class="nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-bold">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <span id="mnav-today">Today</span>
+    </button>
+    <button onclick="switchTab('plan')" data-nav="plan" class="nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-bold">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      <span id="mnav-plan">75 Days</span>
+    </button>
+    <button onclick="switchTab('mocks')" data-nav="mocks" class="nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-bold">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <span id="mnav-mocks">Mocks</span>
+    </button>
+    <button onclick="switchTab('books')" data-nav="books" class="nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-bold">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+      <span id="mnav-books">Books/HUD</span>
+    </button>
+  </nav>
+
+  <!-- ==================== FULL-SCREEN ALWAYS-ON SCREEN HUD OVERLAY ==================== -->
+  <div id="hud-overlay" class="hidden fixed inset-0 z-50 bg-slate-950 text-white flex flex-col justify-between p-5 sm:p-8 overflow-y-auto">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+      <div class="flex items-center gap-3">
+        <span class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>
+        <span id="hud-top-title" class="text-xs sm:text-sm font-bold uppercase tracking-widest text-amber-400">RUPA'S APPSC GROUP 2 & EO LIVE DESK HUD</span>
+        <span id="hud-wakelock-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 font-medium">Screen Awake Active</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="speakDailyBriefing()" class="px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold">🔊 Remind Me</button>
+        <button onclick="closeHUD()" id="hud-exit-btn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700">
+          Exit HUD ✕
+        </button>
+      </div>
+    </div>
+
+    <div class="my-auto py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center max-w-6xl mx-auto w-full">
+      <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-3xl p-6 text-center space-y-4">
+        <div id="hud-live-date" class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-slate-400">WEDNESDAY, DEC 2, 2026</div>
+        <div id="hud-live-clock" class="font-mono text-4xl sm:text-5xl font-extrabold text-amber-400 hud-glow">10:18:00 AM</div>
+        <div class="pt-4 border-t border-slate-800">
+          <div id="hud-timer-lbl" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Active Study Block Countdown</div>
+          <div id="hud-study-timer" class="font-mono text-5xl sm:text-6xl font-extrabold text-white mt-1">90:00</div>
+          <div class="mt-4 flex justify-center gap-2">
+            <button onclick="toggleTimer()" id="hud-timer-btn" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs">Start / Pause</button>
+            <button onclick="resetTimer()" id="hud-reset-btn" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-4">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6">
+          <div class="flex items-center justify-between gap-2">
+            <span id="hud-day-badge" class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 text-xs font-extrabold">DAY 2 • DEC 2, 2026</span>
+            <span id="hud-status-pill" class="text-xs font-bold text-slate-400">Status: Pending</span>
+          </div>
+          <h2 id="hud-subjects" class="text-xl sm:text-2xl font-extrabold mt-3 text-white"></h2>
+          <div id="hud-topics" class="mt-3 space-y-1.5 text-sm text-slate-300"></div>
+          <div class="mt-4 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <span id="hud-remarks" class="text-xs text-amber-300/90 font-medium"></span>
+            <button onclick="toggleCurrentDayComplete()" id="hud-complete-btn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">Mark Day Done ✓</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+            <div id="hud-lbl-done" class="text-[11px] uppercase font-bold text-slate-400">Syllabus Done</div>
+            <div id="hud-pct" class="text-2xl font-mono font-extrabold text-emerald-400 mt-1">0%</div>
+          </div>
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+            <div id="hud-lbl-days" class="text-[11px] uppercase font-bold text-slate-400">Days Completed</div>
+            <div id="hud-days" class="text-2xl font-mono font-extrabold text-white mt-1">0 / 75</div>
+          </div>
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+            <div id="hud-lbl-prelims" class="text-[11px] uppercase font-bold text-slate-400">Group 2 Prelims</div>
+            <div id="hud-countdown" class="text-2xl font-mono font-extrabold text-amber-400 mt-1">-- Days</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="hud-footer-quote" class="text-center text-[11px] text-slate-500">
+      Keep going Rupa: 3 hours daily compounds into 223.5 hours of high-yield overlap mastery.
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-20 lg:bottom-6 right-4 z-50 hidden bg-slate-900 dark:bg-white text-white dark:text-slate-950 px-4 py-2.5 rounded-xl shadow-xl text-xs font-bold border border-slate-700 dark:border-slate-200 transition-opacity"></div>
+
+  <script>
+    // =========================================================================
+    // 1. BILINGUAL UI DICTIONARY (ENGLISH & TELUGU)
+    // =========================================================================
+    const I18N = {
+      en: {
+        hdrTitle: "Rupa's APPSC Prep",
+        hdrSubtitle: "Group 2 & EO • 75-Day Coach",
+        langToggle: "తెలుగు",
+        saveApp: "Save App",
+        hudBtn: "HUD",
+        navToday: "Today & Coach",
+        navPlan: "75-Day Plan",
+        navMocks: "Mock Tests",
+        navBooks: "Books & HUD",
+        mnavToday: "Today",
+        mnavPlan: "75 Days",
+        mnavMocks: "Mocks",
+        mnavBooks: "Books/HUD",
+        welcomeBadge: "Rupa's Daily Progress Reminder",
+        speakBriefing: "Speak Briefing",
+        voiceCommand: "Voice Command",
+        listening: "Listening...",
+        chipProgress: '"My Progress"',
+        chipToday: '"Today\'s Plan"',
+        chipStrategy: '"Strategy Tip"',
+        chipTimer: '"Start Timer"',
+        voiceHint: 'Tap "Speak Briefing" for today\'s reminder or "Voice Command" to speak.',
+        strategyCardTitle: "Rupa's Adaptive Strategy & Review Coach",
+        nextTip: "Next Tip ↻",
+        phaseStratHeading: "Current Phase Strategy",
+        reviewRuleHeading: "Active Recall & Revision Rule",
+        kpiProgress: "75-Day Progress",
+        kpiDaysSub: "/ 75 Days",
+        kpiHours: "Study Hours",
+        kpiHoursSub: "1.5h Day 1 + 3h × 74 days",
+        kpiStreak: "Active Streak",
+        kpiStreakUnit: "Days",
+        kpiStreakSub: "Consecutive days done",
+        kpiCountdown: "Exam Countdown",
+        kpiCountdownUnit: "Days to Feb 21",
+        kpiCountdownSub: "Group 2 Prelims Target",
+        subjectsCovered: "Subjects to be Covered",
+        topicsBreakdown: "Topics Breakdown",
+        targetRemarks: "Target & Remarks",
+        dayNoteLbl: "Rupa's Revision / Error Note for this Day",
+        dayNotePlaceholder: "Log weak facts, formulas, or Act sections...",
+        saveBtn: "Save",
+        markCompleted: "Mark Completed",
+        completedCheck: "Completed ✓",
+        timerTitle: "Study Block Timer",
+        timerReady: "Ready to start focused study",
+        timerPaused: "Timer paused",
+        timerActive: "Deep focus mode active...",
+        timerDone: "Block completed! Great job, Rupa.",
+        startTimer: "Start Timer",
+        resumeTimer: "Resume Timer",
+        pauseTimer: "Pause Timer",
+        resetTimer: "Reset",
+        openHudCard: "Open Full-Screen Always-On HUD",
+        searchPlaceholder: "Search Day, Subject, Ramayanam, Act 30/1987, AP Geography...",
+        optAll: "All 75 Days",
+        optPending: "Pending Only",
+        optCompleted: "Completed Only",
+        optPhase1: "Phase 1 (Days 1–25)",
+        optPhase2: "Phase 2 (Days 26–50)",
+        optPhase3: "Phase 3 (Days 51–75)",
+        openInFocus: "Open in Focus →",
+        markDone: "Mark Done",
+        mockHubTitle: "APPSC Negative-Marking Mock Suite",
+        mockHubSub: "Official Marking Scheme: +1.00 Correct • -0.33 Wrong (1/3rd Penalty) • 0 Unattempted",
+        testsAttempted: "Tests Attempted",
+        startMock: "Start Timed Mock Test",
+        reattemptMock: "Re-Attempt Mock Test",
+        submitTest: "Submit Test",
+        clearResp: "Clear Response",
+        prevQ: "← Previous",
+        nextQ: "Next →",
+        finishQ: "Review & Finish",
+        qPalette: "Question Palette",
+        palAns: "Answered",
+        palUnans: "Unanswered",
+        resBadge: "Rupa's Scorecard & Negative Marking Audit",
+        backMocks: "← Back to All Mocks",
+        resNet: "Net Score",
+        resCorr: "Correct (+1)",
+        resWrong: "Wrong (-0.33)",
+        resSkip: "Skipped (0)",
+        resAcc: "Accuracy",
+        hudBannerTag: "Desk / Mobile Stand Mode",
+        hudBannerTitle: "Rupa's Always-On Preparation Reminder HUD",
+        hudBannerSub: "Keep your phone or monitor awake on your study desk with a live clock, today's syllabus targets, voice reminders, completion percentage, and active block countdown.",
+        launchHudBtn: "Launch Live Screen HUD",
+        booksHeading: "Recommended Standard Books & Sources",
+        hudTopTitle: "RUPA'S APPSC GROUP 2 & EO LIVE DESK HUD",
+        hudExitBtn: "Exit HUD ✕",
+        hudTimerLbl: "Active Study Block Countdown",
+        hudDoneLbl: "Syllabus Done",
+        hudDaysLbl: "Days Completed",
+        hudPrelimsLbl: "Group 2 Prelims",
+        hudFooterQuote: "Keep going Rupa: 3 hours daily compounds into 223.5 hours of high-yield overlap mastery.",
+        paceAhead: "Ahead of Schedule 🌟",
+        paceOnTrack: "On Track ✓",
+        paceBehind: "Catch-Up Mode ⚡"
+      },
+      te: {
+        hdrTitle: "రూప APPSC ప్రిపరేషన్",
+        hdrSubtitle: "గ్రూప్-2 & EO • 75 రోజుల కోచ్",
+        langToggle: "English",
+        saveApp: "యాప్ సేవ్",
+        hudBtn: "HUD",
+        navToday: "ఈరోజు & కోచ్",
+        navPlan: "75 రోజుల ప్లాన్",
+        navMocks: "మాక్ టెస్టులు",
+        navBooks: "పుస్తకాలు & HUD",
+        mnavToday: "ఈరోజు",
+        mnavPlan: "75 రోజులు",
+        mnavMocks: "మాక్స్",
+        mnavBooks: "పుస్తకాలు",
+        welcomeBadge: "రూప రోజువారీ ప్రోగ్రెస్ రిమైండర్",
+        speakBriefing: "వినిపించు",
+        voiceCommand: "వాయిస్ కమాండ్",
+        listening: "వింటున్నాను...",
+        chipProgress: '"నా ప్రోగ్రెస్"',
+        chipToday: '"ఈరోజు ప్లాన్"',
+        chipStrategy: '"వ్యూహం చిట్కా"',
+        chipTimer: '"టైమర్ ప్రారంభించు"',
+        voiceHint: 'ఈరోజు రిమైండర్ కోసం "వినిపించు" నొక్కండి లేదా మాట్లాడటానికి "వాయిస్ కమాండ్" నొక్కండి.',
+        strategyCardTitle: "రూప అడాప్టివ్ స్ట్రాటజీ & రివిజన్ కోచ్",
+        nextTip: "తదుపరి చిట్కా ↻",
+        phaseStratHeading: "ప్రస్తుత దశ ప్రిపరేషన్ వ్యూహం",
+        reviewRuleHeading: "రివిజన్ & యాక్టివ్ రీకాల్ నియమం",
+        kpiProgress: "75-రోజుల ప్రోగ్రెస్",
+        kpiDaysSub: "/ 75 రోజులు",
+        kpiHours: "చదివిన గంటలు",
+        kpiHoursSub: "డే 1: 1.5గం + 74 రోజులు × 3గం",
+        kpiStreak: "వరుస రోజులు (Streak)",
+        kpiStreakUnit: "రోజులు",
+        kpiStreakSub: "వరుసగా పూర్తి చేసినవి",
+        kpiCountdown: "పరీక్ష కౌంట్‌డౌన్",
+        kpiCountdownUnit: "రోజులు (ఫిబ్రవరి 21)",
+        kpiCountdownSub: "గ్రూప్-2 ప్రిలిమ్స్ లక్ష్యం",
+        subjectsCovered: "ఈరోజు చదవాల్సిన సబ్జెక్టులు",
+        topicsBreakdown: "అంశాల వివరాలు (Topics)",
+        targetRemarks: "లక్ష్యం & సూచనలు",
+        dayNoteLbl: "ఈరోజు కోసం రూప రివిజన్ / తప్పుల నోట్స్",
+        dayNotePlaceholder: "ముఖ్యమైన పాయింట్లు, ఫార్ములాలు లేదా చట్టం సెక్షన్లు రాయండి...",
+        saveBtn: "సేవ్",
+        markCompleted: "పూర్తయిందిగా గుర్తించు",
+        completedCheck: "పూర్తయింది ✓",
+        timerTitle: "స్టడీ బ్లాక్ టైమర్",
+        timerReady: "ఏకాగ్రతతో చదవడానికి సిద్ధంగా ఉంది",
+        timerPaused: "టైమర్ ఆపబడింది",
+        timerActive: "డీప్ ఫోకస్ మోడ్ కొనసాగుతోంది...",
+        timerDone: "బ్లాక్ పూర్తయింది! అభినందనలు రూప.",
+        startTimer: "టైమర్ ప్రారంభించు",
+        resumeTimer: "కొనసాగించు",
+        pauseTimer: "ఆపు",
+        resetTimer: "రీసెట్",
+        openHudCard: "ఫుల్-స్క్రీన్ Always-On HUD తెరవండి",
+        searchPlaceholder: "రోజు, సబ్జెక్ట్, రామాయణం, చట్టం 30/1987, AP జాగ్రఫీ వెతకండి...",
+        optAll: "మొత్తం 75 రోజులు",
+        optPending: "మిగిలినవి మాత్రమే",
+        optCompleted: "పూర్తయినవి మాత్రమే",
+        optPhase1: "దశ 1 (రోజులు 1–25)",
+        optPhase2: "దశ 2 (రోజులు 26–50)",
+        optPhase3: "దశ 3 (రోజులు 51–75)",
+        openInFocus: "ఫోకస్‌లో తెరవండి →",
+        markDone: "పూర్తయింది",
+        mockHubTitle: "APPSC నెగటివ్ మార్కింగ్ మాక్ టెస్టులు",
+        mockHubSub: "అధికారిక మార్కింగ్ విధానం: సరైన సమాధానం +1.00 • తప్పు సమాధానం -0.33 (1/3 కోత)",
+        testsAttempted: "రాసిన పరీక్షలు",
+        startMock: "టైమ్డ్ మాక్ టెస్ట్ ప్రారంభించు",
+        reattemptMock: "మళ్ళీ పరీక్ష రాయండి",
+        submitTest: "పరీక్ష సబ్మిట్ చేయి",
+        clearResp: "సమాధానం తొలగించు",
+        prevQ: "← వెనుకకు",
+        nextQ: "తదుపరి →",
+        finishQ: "సమీక్ష & ముగించు",
+        qPalette: "ప్రశ్నల పట్టిక",
+        palAns: "జవాబు ఇచ్చినవి",
+        palUnans: "జవాబు ఇవ్వనివి",
+        resBadge: "రూప స్కోర్‌కార్డ్ & నెగటివ్ మార్కింగ్ విశ్లేషణ",
+        backMocks: "← అన్ని మాక్ టెస్టులకు",
+        resNet: "నెట్ స్కోర్",
+        resCorr: "సరైనవి (+1)",
+        resWrong: "తప్పులు (-0.33)",
+        resSkip: "వదిలేసినవి (0)",
+        resAcc: "ఖచ్చితత్వం",
+        hudBannerTag: "డెస్క్ / మొబైల్ స్టాండ్ మోడ్",
+        hudBannerTitle: "రూప Always-On ప్రిపరేషన్ రిమైండర్ HUD",
+        hudBannerSub: "మీ స్టడీ డెస్క్‌పై ఫోన్ లేదా స్క్రీన్ ఆన్ చేసి ఉంచండి — లైవ్ సమయం, ఈరోజు లక్ష్యాలు, వాయిస్ రిమైండర్లు మరియు టైమర్ నిరంతరం కనిపిస్తాయి.",
+        launchHudBtn: "లైవ్ స్క్రీన్ HUD ప్రారంభించు",
+        booksHeading: "సిఫార్సు చేయబడిన ప్రామాణిక పుస్తకాలు",
+        hudTopTitle: "రూప APPSC గ్రూప్-2 & EO లైవ్ డెస్క్ HUD",
+        hudExitBtn: "HUD మూసివేయి ✕",
+        hudTimerLbl: "ప్రస్తుత స్టడీ బ్లాక్ కౌంట్‌డౌన్",
+        hudDoneLbl: "సిలబస్ పూర్తి",
+        hudDaysLbl: "పూర్తయిన రోజులు",
+        hudPrelimsLbl: "గ్రూప్-2 ప్రిలిమ్స్",
+        hudFooterQuote: "కొనసాగించు రూప: రోజుకు 3 గంటల సాధన 223.5 గంటల విజయవంతమైన ప్రిపరేషన్‌గా మారుతుంది.",
+        paceAhead: "షెడ్యూల్ కంటే ముందున్నారు 🌟",
+        paceOnTrack: "సరైన వేగంలో ఉన్నారు ✓",
+        paceBehind: "క్యాచ్-అప్ మోడ్ ⚡"
+      }
+    };
+
+    // Bilingual Phase & Review Strategy Bank
+    const STRATEGY_BANK = {
+      phase1: [
+        {
+          enPhase: "Phase 1 (Days 1–25 • Core Overlap): Build rock-solid conceptual notes linking Indian History, Geography & Society with EO Paper-II Epics & Act 30/1987.",
+          tePhase: "దశ 1 (రోజులు 1–25 • కోర్ ఓవర్‌ల్యాప్): భారత చరిత్ర, జాగ్రఫీ, సొసైటీతో పాటు EO పేపర్-II ఇతిహాసాలు & చట్టం 30/1987 పై బలమైన షార్ట్ నోట్స్ సిద్ధం చేసుకోండి.",
+          enReview: "5-Minute Recall Rule: Before closing each 90m/60m block, write 5 bullet points from memory without looking at the book.",
+          teReview: "5 నిమిషాల రీకాల్ నియమం: ప్రతి స్టడీ బ్లాక్ ముగిసే ముందు పుస్తకం చూడకుండా గుర్తున్న 5 ముఖ్య పాయింట్లను నోట్‌బుక్‌లో రాయండి."
+        },
+        {
+          enPhase: "Dual-Exam Leverage: Every hour spent on AP History, AP Geography & Indian Society earns marks in BOTH Group 2 Screening and Endowment Officer Paper-I.",
+          tePhase: "ద్వంద్వ ప్రయోజనం: AP చరిత్ర, AP జాగ్రఫీ & ఇండియన్ సొసైటీపై పెట్టే ప్రతి గంట గ్రూప్-2 ప్రిలిమ్స్ మరియు EO పేపర్-I రెండింటిలోనూ మార్కులు తెచ్చిపెడుతుంది.",
+          enReview: "Sunday Checkpoint: Dedicate 30 minutes every 7th day strictly to revising flagged notes from the past 6 days instead of reading new pages.",
+          teReview: "ఆదివారం సమీక్ష: ప్రతి 7వ రోజు కొత్త అంశాల కంటే గత 6 రోజుల్లో మార్క్ చేసుకున్న ముఖ్య నోట్స్‌ను 30 నిమిషాలు రివిజన్ చేయండి."
+        }
+      ],
+      phase2: [
+        {
+          enPhase: "Phase 2 (Days 26–50 • Welfare, Polity/Economy & Laws): Master Constitutional Articles for SC/ST/BC/Women welfare and memorize Sections 29, 57 & 75–86 of Endowments Act 30/1987.",
+          tePhase: "దశ 2 (రోజులు 26–50 • సంక్షేమం, పాలిటీ & చట్టాలు): SC/ST/BC/మహిళా సంక్షేమ ఆర్టికల్స్ మరియు దేవాదాయ చట్టం 30/1987 లోని సెక్షన్లు 29, 57, 75–86 పై పూర్తి పట్టు సాధించండి.",
+          enReview: "Comparative Tables: Make 1-page side-by-side comparison charts for Advaita vs Vishishtadvaita vs Dvaita and Vaikhanasa vs Pancharatra Agamas.",
+          teReview: "పోలిక పట్టికలు: అద్వైత, విశిష్టాద్వైత, ద్వైత సిద్ధాంతాలు మరియు వైఖానస, పాంచరాత్ర ఆగమాల మధ్య తేడాలను ఒకే పేజీ పట్టికగా రాసుకోండి."
+        },
+        {
+          enPhase: "Negative Marking Discipline: With APPSC's 1/3rd negative marking (-0.33), practice eliminating at least two options before attempting borderline MCQs.",
+          tePhase: "నెగటివ్ మార్కింగ్ నియంత్రణ: APPSC 1/3వ వంతు నెగటివ్ మార్కింగ్ (-0.33) ఉన్నందున, కనీసం రెండు ఆప్షన్లను ఎలిమినేట్ చేసిన తర్వాతే సమాధానం గుర్తించండి.",
+          enReview: "Error Log First: Log every wrong MCQ with its reason (factual gap vs misreading 'NOT/INCORRECT') and review it before your next mock.",
+          teReview: "తప్పుల డైరీ (Error Log): మాక్ టెస్టులో తప్పు అయిన ప్రతి ప్రశ్నకు కారణాన్ని రాసుకుని తదుపరి పరీక్షకు ముందు తప్పక చదవండి."
+        }
+      ],
+      phase3: [
+        {
+          enPhase: "Phase 3 (Days 51–75 • High-Speed Revision & Mock Sprint): Shift 70% of study time to active MCQ practice, timed mock tests, and condensed 1-liner revision sheets.",
+          tePhase: "దశ 3 (రోజులు 51–75 • వేగవంతమైన రివిజన్ & మాక్ స్ప్రింట్): మీ చదువులో 70% సమయాన్ని టైమ్డ్ మాక్ టెస్టులు, MCQ ప్రాక్టీస్ మరియు షార్ట్ నోట్స్ రివిజన్‌కు కేటాయించండి.",
+          enReview: "3-2-1 Final Revision: Revise Current Affairs 3 times, Indian Society & AP Geography 2 times, and Mental Ability formulas daily.",
+          teReview: "3-2-1 రివిజన్ ఫార్ములా: కరెంట్ అఫైర్స్ 3 సార్లు, ఇండియన్ సొసైటీ & AP జాగ్రఫీ 2 సార్లు, మరియు మెంటల్ ఎబిలిటీ ఫార్ములాలను ప్రతిరోజూ రివిజన్ చేయండి."
+        },
+        {
+          enPhase: "Exam Hall Pacing: Aim to finish 30 Mental Ability questions in 32–35 minutes with 85%+ accuracy so GS questions get calm, careful reading.",
+          tePhase: "పరీక్షా హాల్ సమయపాలన: 30 మెంటల్ ఎబిలిటీ ప్రశ్నలను 32–35 నిమిషాల్లో 85% ఖచ్చితత్వంతో పూర్తి చేస్తే, GS ప్రశ్నలను ప్రశాంతంగా చదివి సమాధానం రాయవచ్చు.",
+          enReview: "Zero New Books: Do not touch any new study material in the final 15 days—trust and repeatedly revise your own notes.",
+          teReview: "కొత్త పుస్తకాలు వద్దు: చివరి 15 రోజుల్లో కొత్త పుస్తకాలు ముట్టుకోకండి—మీరు రాసుకున్న సొంత నోట్స్‌నే మళ్ళీ మళ్ళీ రివిజన్ చేయండి."
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. COMPLETE 75-DAY SCHEDULE DATA (ENGLISH + TELUGU SUMMARIES)
+    // =========================================================================
+    const SCHEDULE_DATA = [
+      { day: 1, date: "2026-12-01", displayDate: "Dec 1, 2026", duration: "1.5 Hours", phase: "phase1",
+        subjects: "Ancient Indian History; Hindu Epics (Ramayanam)",
+        subjectsTe: "ప్రాచీన భారత చరిత్ర; హిందూ ఇతిహాసాలు (రామాయణం)",
+        topics: ["45m: Indus Valley Civilization (sites, town planning, economy, decline)", "45m: Valmiki Ramayanam (Bala Kanda & Ayodhya Kanda key events/characters)"],
+        topicsTe: ["45ని: సింధు లోయ నాగరికత (ప్రదేశాలు, పట్టణ నిర్మాణం, ఆర్థిక వ్యవస్థ)", "45ని: వాల్మీకి రామాయణం (బాలకాండ & అయోధ్యకాండ ముఖ్య ఘట్టాలు)"],
+        remarks: "Day 1 Kickoff (1.5 Hours)" },
+      { day: 2, date: "2026-12-02", displayDate: "Dec 2, 2026", duration: "3.0 Hours", phase: "phase1",
+        subjects: "Ancient Indian History; Hindu Epics (Ramayanam); Mental Ability",
+        subjectsTe: "ప్రాచీన భారత చరిత్ర; రామాయణం; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Early & Later Vedic Age (society, polity, economy, literature)", "60m: Ramayanam (Aranya, Kishkindha & Sundara Kandas)", "30m: Number Series & Letter Series"],
+        topicsTe: ["90ని: తొలి & మలి వేద కాలం (సమాజం, రాజకీయ వ్యవస్థ, సాహిత్యం)", "60ని: రామాయణం (అరణ్య, కిష్కింధ & సుందర కాండలు)", "30ని: నంబర్ సిరీస్ & లెటర్ సిరీస్"],
+        remarks: "3 Hours Daily Starts" },
+      { day: 3, date: "2026-12-03", displayDate: "Dec 3, 2026", duration: "3.0 Hours", phase: "phase1",
+        subjects: "Ancient Indian History; Hindu Epics (Ramayanam); Mental Ability",
+        subjectsTe: "ప్రాచీన భారత చరిత్ర; రామాయణం; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Buddhism & Jainism (doctrines, councils, literature, art)", "60m: Ramayanam (Yuddha & Uttara Kandas + sacred geography)", "30m: Coding-Decoding"],
+        topicsTe: ["90ని: బౌద్ధమతం & జైనమతం (సిద్ధాంతాలు, సంగీతులు, సాహిత్యం)", "60ని: రామాయణం (యుద్ధ & ఉత్తర కాండలు + పవిత్ర క్షేత్రాలు)", "30ని: కోడింగ్-డీకోడింగ్"],
+        remarks: "Overlap Core" },
+      { day: 4, date: "2026-12-04", displayDate: "Dec 4, 2026", duration: "3.0 Hours", phase: "phase1",
+        subjects: "Ancient Indian History; Hindu Epics (Mahabharatham); Current Affairs",
+        subjectsTe: "ప్రాచీన భారత చరిత్ర; మహాభారతం; కరెంట్ అఫైర్స్",
+        topics: ["90m: Mahajanapadas & Mauryan Empire (Ashoka's Dhamma, administration)", "60m: Mahabharatham (Adi, Sabha & Vana Parvas)", "30m: Nov 2026 AP & National Current Affairs"],
+        topicsTe: ["90ని: మహాజనపదాలు & మౌర్య సామ్రాజ్యం (అశోకుడి ధమ్మం, పరిపాలన)", "60ని: మహాభారతం (ఆది, సభా & వన పర్వాలు)", "30ని: నవంబర్ 2026 AP & జాతీయ కరెంట్ అఫైర్స్"],
+        remarks: "CA Fri-Sun Rotation" },
+      { day: 5, date: "2026-12-05", displayDate: "Dec 5, 2026", duration: "3.0 Hours", phase: "phase1",
+        subjects: "Ancient Indian History; Hindu Epics (Mahabharatham); Current Affairs",
+        subjectsTe: "ప్రాచీన భారత చరిత్ర; మహాభారతం; కరెంట్ అఫైర్స్",
+        topics: ["90m: Post-Mauryan Period, Gupta Age & Harshavardhana", "60m: Mahabharatham (Virata, Udyoga & Bhishma Parvas + Bhagavad Gita)", "30m: Oct 2026 AP & National Current Affairs"],
+        topicsTe: ["90ని: మౌర్యుల అనంతర యుగం, గుప్తుల స్వర్ణయుగం & హర్షవర్ధనుడు", "60ని: మహాభారతం (విరాట, ఉద్యోగ, భీష్మ పర్వాలు & భగవద్గీత)", "30ని: అక్టోబర్ 2026 AP & జాతీయ కరెంట్ అఫైర్స్"],
+        remarks: "Overlap Core" },
+      { day: 6, date: "2026-12-06", displayDate: "Dec 6, 2026", duration: "3.0 Hours", phase: "phase1",
+        subjects: "Medieval Indian History; Hindu Epics (Mahabharatham); Current Affairs",
+        subjectsTe: "మధ్యయుగ భారత చరిత్ర; మహాభారతం; కరెంట్ అఫైర్స్",
+        topics: ["90m: Pallavas, Chalukyas, Cholas & South Indian Temple Architecture", "60m: Mahabharatham (Drona to Swargarohana Parvas)", "30m: Weekly Revision & Oct-Nov CA Recap"],
+        topicsTe: ["90ని: పల్లవులు, చాళుక్యులు, చోళులు & దక్షిణ భారత దేవాలయ నిర్మాణ శైలి", "60ని: మహాభారతం (ద్రోణ నుండి స్వర్గారోహణ పర్వం వరకు)", "30ని: వారపు రివిజన్ & అక్టోబర్-నవంబర్ CA పునశ్చరణ"],
+        remarks: "Week 1 Checkpoint" },
+      { day: 7, date: "2026-12-07", displayDate: "Dec 7, 2026", duration: "3.0 Hours", phase: "phase1",
+        subjects: "Medieval Indian History; Bhagavatham; Mental Ability",
+        subjectsTe: "మధ్యయుగ భారత చరిత్ర; భాగవతం; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Delhi Sultanate (administration, art, Vijayanagara & Bahmani links)", "60m: Srimad Bhagavatham (Skandams 1 to 6)", "30m: Blood Relations"],
+        topicsTe: ["90ని: ఢిల్లీ సుల్తానేట్ (పరిపాలన, విజయనగర & బహమనీ సంబంధాలు)", "60ని: శ్రీమద్భాగవతం (1 నుండి 6 స్కంధాలు)", "30ని: రక్త సంబంధాలు (Blood Relations)"],
+        remarks: "Overlap Core" },
+      { day: 8, date: "2026-12-08", displayDate: "Dec 8, 2026", duration: "3.0 Hours", phase: "phase1",
+        subjects: "Medieval Indian History; Bhagavatham; Mental Ability",
+        subjectsTe: "మధ్యయుగ భారత చరిత్ర; భాగవతం; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Mughal Empire (Akbar's policies, administration, culture, Marathas)", "60m: Srimad Bhagavatham (Skandams 7 to 12)", "30m: Odd Man Out & Analogy"],
+        topicsTe: ["90ని: మొఘల్ సామ్రాజ్యం (అక్బర్ విధానాలు, పరిపాలన, మరాఠాలు)", "60ని: శ్రీమద్భాగవతం (7 నుండి 12 స్కంధాలు)", "30ని: భిన్నమైనదానిని గుర్తించుట & పోలిక"],
+        remarks: "Overlap Core" },
+      { day: 9, date: "2026-12-09", displayDate: "Dec 9, 2026", duration: "3.0 Hours", phase: "phase1",
+        subjects: "Modern Indian History; Puranas; Mental Ability",
+        subjectsTe: "ఆధునిక భారత చరిత్ర; పురాణాలు; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Advent of Europeans, British Expansion & 1857 Revolt", "60m: 18 Maha Puranas (classification, deities & key kshetras)", "30m: Shapes & Sub-sections (Non-Verbal)"],
+        topicsTe: ["90ని: యూరోపియన్ల రాక, బ్రిటిష్ విస్తరణ & 1857 తిరుగుబాటు", "60ని: అష్టాదశ మహాపురాణాలు (వర్గీకరణ, దేవతలు & క్షేత్రాలు)", "30ని: ఆకారాలు & ఉప-విభాగాలు (Non-Verbal)"],
+        remarks: "Overlap Core" },
+      { day: 10, date: "2026-12-10", displayDate: "Dec 10, 2026", duration: "3.0 Hours", phase: "phase1",
+        subjects: "Modern Indian History; Vedic Culture; Mental Ability",
+        subjectsTe: "ఆధునిక భారత చరిత్ర; వేద సంస్కృతి; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: 19th Century Socio-Religious Reform Movements (India & AP)", "60m: Vedas, Upavedas, Brahmanas, Aranyakas & Upanishads", "30m: Number System & Order of Magnitude"],
+        topicsTe: ["90ని: 19వ శతాబ్దపు సామాజిక-మత సంస్కరణ ఉద్యమాలు (భారత్ & AP)", "60ని: వేదాలు, ఉపవేదాలు, బ్రాహ్మణాలు, అరణ్యకాలు & ఉపనిషత్తులు", "30ని: సంఖ్యా వ్యవస్థ & పరిమాణ క్రమం"],
+        remarks: "High Weightage" },
+      { day: 11, date: "2026-12-11", displayDate: "Dec 11, 2026", duration: "3.0 Hours", phase: "phase1",
+        subjects: "Modern Indian History; Vedic Culture; Current Affairs",
+        subjectsTe: "ఆధునిక భారత చరిత్ర; వేద సంస్కృతి; కరెంట్ అఫైర్స్",
+        topics: ["90m: Indian National Movement (1885–1919: Moderates, Extremists, Home Rule)", "60m: Yagnas, Purusharthas, Ashrama & Varna Dharmas", "30m: Sept 2026 AP & National Current Affairs"],
+        topicsTe: ["90ని: భారత జాతీయోద్యమం (1885–1919: మితవాదులు, అతివాదులు, హోమ్ రూల్)", "60ని: యజ్ఞాలు, పురుషార్థాలు, ఆశ్రమ & వర్ణ ధర్మాలు", "30ని: సెప్టెంబర్ 2026 AP & జాతీయ కరెంట్ అఫైర్స్"],
+        remarks: "CA Fri-Sun Rotation" },
+      { day: 12, date: "2026-12-12", displayDate: "Dec 12, 2026", duration: "3.0 Hours", phase: "phase1",
+        subjects: "Modern Indian History; Hindu Philosophies; Current Affairs",
+        subjectsTe: "ఆధునిక భారత చరిత్ర; హిందూ తత్వశాస్త్రాలు; కరెంట్ అఫైర్స్",
+        topics: ["90m: Gandhian Era (1920–1947: NCM, CDM, Quit India, Independence)", "60m: Shad Darshanas, Advaita, Vishishtadvaita, Dvaita & Veera Saiva", "30m: Aug 2026 AP & National Current Affairs"],
+        topicsTe: ["90ని: గాంధీ యుగం (1920–1947: సహాయ నిరాకరణ, శాసనోల్లంఘన, క్విట్ ఇండియా)", "60ని: షడ్దర్శనాలు, అద్వైత, విశిష్టాద్వైత, ద్వైత & వీరశైవ సిద్ధాంతాలు", "30ని: ఆగస్టు 2026 AP & జాతీయ కరెంట్ అఫైర్స్"],
+        remarks: "High Weightage" },
+      { day: 13, date: "2026-12-13", displayDate: "Dec 13, 2026", duration: "3.0 Hours", phase: "phase1",
+        subjects: "Modern History (AP Links); Bhakti Movement; Current Affairs",
+        subjectsTe: "ఆధునిక చరిత్ర (AP పాత్ర); భక్తి ఉద్యమం; కరెంట్ అఫైర్స్",
+        topics: ["90m: AP Role in Freedom Movement (Vandemataram, Rampa, Salt Satyagraha)", "60m: Bhakti Saints (Alwars, Nayanars, Ramanuja, Basaveshwara, Annamayya)", "30m: History + Epics 50-MCQ Self-Test"],
+        topicsTe: ["90ని: స్వాతంత్ర్యోద్యమంలో ఆంధ్రుల పాత్ర (వందేమాతరం, రంప, ఉప్పు సత్యాగ్రహం)", "60ని: భక్తి కవులు (ఆళ్వారులు, నాయనార్లు, రామానుజులు, అన్నమయ్య)", "30ని: చరిత్ర + ఇతిహాసాల 50-MCQ సెల్ఫ్ టెస్ట్"],
+        remarks: "Week 2 Checkpoint" },
+      { day: 14, date: "2026-12-14", displayDate: "Dec 14, 2026", duration: "3.0 Hours", phase: "phase1",
+        subjects: "Physical Geography; Indian Fine Arts; Mental Ability",
+        subjectsTe: "భౌతిక భూగోళశాస్త్రం; భారతీయ లలిత కళలు; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Solar System, Earth Interior, Rocks, Earthquakes & Volcanoes", "60m: Classical Dances, Music (Carnatic/Hindustani) & Temple Arts", "30m: Averages"],
+        topicsTe: ["90ని: సౌర కుటుంబం, భూ అంతర్భాగం, శిలలు, భూకంపాలు & అగ్నిపర్వతాలు", "60ని: శాస్త్రీయ నృత్యాలు, సంగీతం & దేవాలయ కళలు", "30ని: సగటు (Averages)"],
+        remarks: "Overlap Core" },
+      { day: 15, date: "2026-12-15", displayDate: "Dec 15, 2026", duration: "3.0 Hours", phase: "phase1",
+        subjects: "Physical Geography; Hindu Festivals; Mental Ability",
+        subjectsTe: "భౌతిక భూగోళశాస్త్రం; హిందూ పండుగలు; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Major Landforms, Atmosphere, Climatology & Ocean Currents", "60m: Hindu Festivals & Regional Observances across India & AP", "30m: Ratio & Proportion"],
+        topicsTe: ["90ని: ప్రధాన భూస్వరూపాలు, వాతావరణం, శీతోష్ణస్థితి & సముద్ర ప్రవాహాలు", "60ని: భారతదేశం & ఆంధ్రప్రదేశ్‌లోని హిందూ పండుగలు, విశిష్టతలు", "30ని: నిష్పత్తి & అనుపాతం (Ratio & Proportion)"],
+        remarks: "Overlap Core" },
+      { day: 16, date: "2026-12-16", displayDate: "Dec 16, 2026", duration: "3.0 Hours", phase: "phase1",
+        subjects: "Indian Geography; Temple Agamas; Mental Ability",
+        subjectsTe: "భారత భూగోళశాస్త్రం; దేవాలయ ఆగమాలు; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Indian Physiographic Divisions (Himalayas, Plains, Plateau, Coasts)", "60m: Temple Agamas Overview & Vaishnava Agamas (Vaikhanasam, Pancharathram)", "30m: Percentages"],
+        topicsTe: ["90ని: భారతదేశ నైసర్గిక స్వరూపం (హిమాలయాలు, మైదానాలు, పీఠభూమి, తీరాలు)", "60ని: దేవాలయ ఆగమాల పరిచయం & వైష్ణవ ఆగమాలు (వైఖానస, పాంచరాత్ర)", "30ని: శాతాలు (Percentages)"],
+        remarks: "Overlap Core" },
+      { day: 17, date: "2026-12-17", displayDate: "Dec 17, 2026", duration: "3.0 Hours", phase: "phase1",
+        subjects: "Indian Geography; Temple Agamas; Mental Ability",
+        subjectsTe: "భారత భూగోళశాస్త్రం; దేవాలయ ఆగమాలు; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Indian Drainage System (Himalayan & Peninsular Rivers), Monsoons", "60m: Saiva Agamas (Smardham, Adi Saiva, Veera Saiva) & Sakteyam", "30m: Simple & Compound Interest"],
+        topicsTe: ["90ని: భారత నదీ వ్యవస్థ (హిమాలయ & ద్వీపకల్ప నదులు), రుతుపవనాలు", "60ని: శైవ ఆగమాలు (స్మార్త, ఆదిశైవ, వీరశైవ) & శాక్తేయం", "30ని: బారువడ్డీ & చక్రవడ్డీ (SI & CI)"],
+        remarks: "Overlap Core" },
+      { day: 18, date: "2026-12-18", displayDate: "Dec 18, 2026", duration: "3.0 Hours", phase: "phase1",
+        subjects: "Indian Geography; Hindu Family Law; Current Affairs",
+        subjectsTe: "భారత భూగోళశాస్త్రం; హిందూ కుటుంబ చట్టం; కరెంట్ అఫైర్స్",
+        topics: ["90m: Indian Soils, Natural Vegetation, Wildlife & Natural Hazards", "60m: Hindu Joint Family System, Coparcenary & Marriage Principles", "30m: July 2026 AP & National Current Affairs"],
+        topicsTe: ["90ని: భారత నేలలు, సహజ వృక్షసంపద, వన్యప్రాణులు & విపత్తులు", "60ని: హిందూ ఉమ్మడి కుటుంబ వ్యవస్థ & వివాహ నియమాలు", "30ని: జూలై 2026 AP & జాతీయ కరెంట్ అఫైర్స్"],
+        remarks: "CA Fri-Sun Rotation" },
+      { day: 19, date: "2026-12-19", displayDate: "Dec 19, 2026", duration: "3.0 Hours", phase: "phase1",
+        subjects: "Indian Economic Geography; Hindu Family Law; Current Affairs",
+        subjectsTe: "భారత ఆర్థిక భూగోళశాస్త్రం; హిందూ వారసత్వ చట్టం; కరెంట్ అఫైర్స్",
+        topics: ["90m: Indian Agriculture, Mineral/Energy Resources, Industries & Transport", "60m: Hindu Adoption & Maintenance + Hindu Succession Laws", "30m: June 2026 AP & National Current Affairs"],
+        topicsTe: ["90ని: భారత వ్యవసాయం, ఖనిజ/శక్తి వనరులు, పరిశ్రమలు & రవాణా", "60ని: హిందూ దత్తత & మనోవర్తి + హిందూ వారసత్వ చట్టాలు", "30ని: జూన్ 2026 AP & జాతీయ కరెంట్ అఫైర్స్"],
+        remarks: "Overlap Core" },
+      { day: 20, date: "2026-12-20", displayDate: "Dec 20, 2026", duration: "3.0 Hours", phase: "phase1",
+        subjects: "AP Geography; EO Paper-II Consolidation; Current Affairs",
+        subjectsTe: "ఆంధ్రప్రదేశ్ జాగ్రఫీ; EO పేపర్-II పునశ్చరణ; కరెంట్ అఫైర్స్",
+        topics: ["90m: AP Physiography, Climate, River Basins & Irrigation Projects", "60m: Revision of Agamas, Philosophies & Hindu Law", "30m: Geography + EO Paper-II 50-MCQ Self-Test"],
+        topicsTe: ["90ని: AP నైసర్గిక స్వరూపం, శీతోష్ణస్థితి, నదీ పరీవాహక ప్రాంతాలు & ప్రాజెక్టులు", "60ని: ఆగమాలు, తత్వశాస్త్రాలు & హిందూ చట్టాల రివిజన్", "30ని: జాగ్రఫీ + EO పేపర్-II 50-MCQ సెల్ఫ్ టెస్ట్"],
+        remarks: "Week 3 Checkpoint" },
+      { day: 21, date: "2026-12-21", displayDate: "Dec 21, 2026", duration: "3.0 Hours", phase: "phase1",
+        subjects: "AP Geography; AP Endowments Act 30/1987; Mental Ability",
+        subjectsTe: "ఆంధ్రప్రదేశ్ జాగ్రఫీ; AP దేవాదాయ చట్టం 30/1987; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: AP Soils, Forests, Agriculture, Livestock & Fisheries", "60m: Act 30/1987: Definitions, Temple Classification & Income Sources", "30m: Time & Work"],
+        topicsTe: ["90ని: AP నేలలు, అడవులు, వ్యవసాయం, పశుసంపద & మత్స్య సంపద", "60ని: చట్టం 30/1987: నిర్వచనాలు, దేవాలయాల వర్గీకరణ & ఆదాయ వనరులు", "30ని: కాలం & పని (Time & Work)"],
+        remarks: "High Weightage" },
+      { day: 22, date: "2026-12-22", displayDate: "Dec 22, 2026", duration: "3.0 Hours", phase: "phase1",
+        subjects: "AP Geography; AP Endowments Act 30/1987; Mental Ability",
+        subjectsTe: "ఆంధ్రప్రదేశ్ జాగ్రఫీ; AP దేవాదాయ చట్టం 30/1987; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: AP Minerals, Industries, Ports, Transport & Census Demographics", "60m: Act 30/1987: Duties, Powers & Responsibilities of Executive Officer (Sec 29)", "30m: Time, Speed & Distance"],
+        topicsTe: ["90ని: AP ఖనిజాలు, పరిశ్రమలు, ఓడరేవులు, రవాణా & జనాభా లెక్కలు", "60ని: చట్టం 30/1987: కార్యనిర్వహణాధికారి (EO) విధులు & అధికారాలు (సెక్షన్ 29)", "30ని: కాలం, వేగం & దూరం"],
+        remarks: "High Weightage" },
+      { day: 23, date: "2026-12-23", displayDate: "Dec 23, 2026", duration: "3.0 Hours", phase: "phase1",
+        subjects: "Indian Society; AP Endowments Act 30/1987; Mental Ability",
+        subjectsTe: "భారతీయ సమాజం; దేవాదాయ చట్టం 30/1987; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Indian Social Structure: Family, Marriage & Kinship", "60m: Act 30/1987: Temple Fund Allocation, Budget & Audit (Section 57)", "30m: Logical Reasoning: Statement & Assumptions"],
+        topicsTe: ["90ని: భారతీయ సామాజిక నిర్మాణం: కుటుంబం, వివాహం & బంధుత్వం", "60ని: చట్టం 30/1987: దేవాలయ నిధుల కేటాయింపు, బడ్జెట్ & ఆడిట్ (సెక్షన్ 57)", "30ని: తార్కిక వివేచన: ప్రకటన & ఊహలు"],
+        remarks: "Overlap Core" },
+      { day: 24, date: "2026-12-24", displayDate: "Dec 24, 2026", duration: "3.0 Hours", phase: "phase1",
+        subjects: "Indian Society; AP Endowments Act 30/1987; Mental Ability",
+        subjectsTe: "భారతీయ సమాజం; దేవాదాయ చట్టం 30/1987; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Caste, Tribe, Ethnicity, Religion & Women in Indian Society", "60m: Land Records, ROR Act & Endowment Lands Protection (Secs 75–80)", "30m: Logical Reasoning: Statement & Arguments"],
+        topicsTe: ["90ని: భారతీయ సమాజంలో కులం, తెగ, జాతి, మతం & మహిళలు", "60ని: భూ రికార్డులు, ROR చట్టం & దేవాదాయ భూముల రక్షణ (సెక్షన్లు 75–80)", "30ని: తార్కిక వివేచన: ప్రకటన & వాదనలు"],
+        remarks: "Overlap Core" },
+      { day: 25, date: "2026-12-25", displayDate: "Dec 25, 2026", duration: "3.0 Hours", phase: "phase1",
+        subjects: "Indian Society; AP Endowments Act 30/1987; Current Affairs",
+        subjectsTe: "భారతీయ సమాజం; దేవాదాయ చట్టం 30/1987; కరెంట్ అఫైర్స్",
+        topics: ["90m: Social Issues: Casteism, Communalism, Regionalism", "60m: Endowment Lands Encroachment Removal & Tribunal Rules (Secs 81–86)", "30m: Dec 2026 Current Affairs (Weeks 1–3)"],
+        topicsTe: ["90ని: సామాజిక సమస్యలు: కులతత్వం, మతతత్వం, ప్రాంతీయవాదం", "60ని: దేవాదాయ భూముల ఆక్రమణల తొలగింపు & ట్రిబ్యునల్ నియమాలు (సెక్షన్లు 81–86)", "30ని: డిసెంబర్ 2026 కరెంట్ అఫైర్స్ (1–3 వారాలు)"],
+        remarks: "Phase 1 Complete" },
+      { day: 26, date: "2026-12-26", displayDate: "Dec 26, 2026", duration: "3.0 Hours", phase: "phase2",
+        subjects: "Indian Society; AP Endowments Act 30/1987; Current Affairs",
+        subjectsTe: "భారతీయ సమాజం; దేవాదాయ చట్టం 30/1987; కరెంట్ అఫైర్స్",
+        topics: ["90m: Crime against Women/Children, Child Abuse, Youth Unrest & Agitation", "60m: Complete Revision of Endowments Act 30/1987 Key Sections", "30m: Dec 2026 Current Affairs (Week 4) + Monthly Wrap"],
+        topicsTe: ["90ని: మహిళలు/పిల్లలపై నేరాలు, బాలల వేధింపులు & యువత అశాంతి", "60ని: దేవాదాయ చట్టం 30/1987 ముఖ్య సెక్షన్ల పూర్తి రివిజన్", "30ని: డిసెంబర్ 2026 కరెంట్ అఫైర్స్ (4వ వారం)"],
+        remarks: "Overlap Core" },
+      { day: 27, date: "2026-12-27", displayDate: "Dec 27, 2026", duration: "3.0 Hours", phase: "phase2",
+        subjects: "Indian Society (Welfare); EO Paper-II Revision; Current Affairs",
+        subjectsTe: "భారతీయ సమాజం (సంక్షేమం); EO పేపర్-II రివిజన్; కరెంట్ అఫైర్స్",
+        topics: ["90m: Constitutional & Statutory Safeguards for SC, ST & BC", "60m: Ramayanam & Mahabharatham Rapid One-Liner Revision", "30m: Week 4 Checkpoint: Society + Act 30/1987 50-MCQ Test"],
+        topicsTe: ["90ని: SC, ST & BC లకు రాజ్యాంగ మరియు చట్టపరమైన రక్షణలు", "60ని: రామాయణం & మహాభారతం వన్-లైనర్ రివిజన్", "30ని: 4వ వారం చెక్‌పాయింట్: సొసైటీ + చట్టం 30/1987 50-MCQ టెస్ట్"],
+        remarks: "Week 4 Checkpoint" },
+      { day: 28, date: "2026-12-28", displayDate: "Dec 28, 2026", duration: "3.0 Hours", phase: "phase2",
+        subjects: "Indian Society (Welfare); EO Paper-II Revision; Mental Ability",
+        subjectsTe: "భారతీయ సమాజం (సంక్షేమం); EO పేపర్-II రివిజన్; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Constitutional & Statutory Safeguards for Women, Minorities & PwDs", "60m: Bhagavatham, Puranas & Vedic Culture Rapid Revision", "30m: Logical Reasoning: Statement & Conclusions"],
+        topicsTe: ["90ని: మహిళలు, మైనారిటీలు & దివ్యాంగులకు రాజ్యాంగ రక్షణలు", "60ని: భాగవతం, పురాణాలు & వేద సంస్కృతి వేగవంతమైన రివిజన్", "30ని: తార్కిక వివేచన: ప్రకటన & తీర్మానాలు"],
+        remarks: "High Weightage" },
+      { day: 29, date: "2026-12-29", displayDate: "Dec 29, 2026", duration: "3.0 Hours", phase: "phase2",
+        subjects: "Indian Society (Schemes); EO Paper-II Revision; Mental Ability",
+        subjectsTe: "సంక్షేమ పథకాలు; EO పేపర్-II రివిజన్; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Central & AP Welfare Schemes for SC, ST, BC, Minorities, Women & PwDs", "60m: Hindu Philosophies, Bhakti Saints & Fine Arts Revision", "30m: Logical Reasoning: Courses of Action"],
+        topicsTe: ["90ని: కేంద్ర & AP ప్రభుత్వ సంక్షేమ పథకాలు (SC, ST, BC, మహిళలు, మైనారిటీలు)", "60ని: హిందూ తత్వశాస్త్రాలు, భక్తి కవులు & లలిత కళల రివిజన్", "30ని: తార్కిక వివేచన: చర్యల క్రమం (Courses of Action)"],
+        remarks: "High Weightage" },
+      { day: 30, date: "2026-12-30", displayDate: "Dec 30, 2026", duration: "3.0 Hours", phase: "phase2",
+        subjects: "Indian Polity & Constitution; EO Paper-II Revision; Mental Ability",
+        subjectsTe: "భారత రాజ్యాంగం & పాలిటీ; EO పేపర్-II రివిజన్; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Preamble, Salient Features, Fundamental Rights, DPSP & Fundamental Duties", "60m: Temple Agamas & Hindu Family Law Revision", "30m: Deductive & Inductive Reasoning"],
+        topicsTe: ["90ని: ప్రవేశిక, రాజ్యాంగ లక్షణాలు, ప్రాథమిక హక్కులు, ఆదేశిక సూత్రాలు & విధులు", "60ని: దేవాలయ ఆగమాలు & హిందూ కుటుంబ చట్టాల రివిజన్", "30ని: డిడక్టివ్ & ఇండక్టివ్ రీజనింగ్"],
+        remarks: "Group 2 Mains + EO-I" },
+      { day: 31, date: "2026-12-31", displayDate: "Dec 31, 2026", duration: "3.0 Hours", phase: "phase2",
+        subjects: "Indian Polity & Governance; EO Paper-II Practice; Mental Ability",
+        subjectsTe: "భారత పాలిటీ & పాలన; EO పేపర్-II ప్రాక్టీస్; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Union & State Executive, Legislature, Judiciary & Constitutional Bodies", "60m: 50 MCQs on Epics, Puranas & Agamas", "30m: Data Analysis: Tables & Tabulation"],
+        topicsTe: ["90ని: కేంద్ర & రాష్ట్ర కార్యనిర్వాహక వర్గం, శాసనసభ, న్యాయవ్యవస్థ & రాజ్యాంగ సంస్థలు", "60ని: ఇతిహాసాలు, పురాణాలు & ఆగమాలపై 50 MCQలు", "30ని: డేటా విశ్లేషణ: పట్టికలు (Tables)"],
+        remarks: "Group 2 Mains + EO-I" },
+      { day: 32, date: "2027-01-01", displayDate: "Jan 1, 2027", duration: "3.0 Hours", phase: "phase2",
+        subjects: "Polity & AP Governance; EO Paper-II Practice; Current Affairs",
+        subjectsTe: "పాలిటీ & AP పరిపాలన; EO పేపర్-II ప్రాక్టీస్; కరెంట్ అఫైర్స్",
+        topics: ["90m: 73rd/74th Amendments, Local Bodies, Public Policy & AP e-Governance", "60m: 50 MCQs on Endowments Act 30/1987 & Hindu Law", "30m: AP State Schemes & Policies Roundup"],
+        topicsTe: ["90ని: 73/74 రాజ్యాంగ సవరణలు, స్థానిక సంస్థలు & AP ఇ-గవర్నెన్స్", "60ని: దేవాదాయ చట్టం 30/1987 & హిందూ చట్టంపై 50 MCQలు", "30ని: AP రాష్ట్ర పథకాలు & విధానాల సమీక్ష"],
+        remarks: "New Year Discipline" },
+      { day: 33, date: "2027-01-02", displayDate: "Jan 2, 2027", duration: "3.0 Hours", phase: "phase2",
+        subjects: "AP Bifurcation & Issues; EO Paper-II Notes; Current Affairs",
+        subjectsTe: "AP విభజన & సమస్యలు; EO పేపర్-II నోట్స్; కరెంట్ అఫైర్స్",
+        topics: ["90m: AP Reorganization Act 2014: Administrative, Economic & Social Challenges", "60m: Consolidate Short Notes on Secs 29, 57 & 75–86", "30m: National Appointments, Awards & Summits"],
+        topicsTe: ["90ని: AP పునర్వ్యవస్థీకరణ చట్టం 2014: పరిపాలన, ఆర్థిక & సామాజిక సవాళ్లు", "60ని: సెక్షన్లు 29, 57 & 75–86 పై షార్ట్ నోట్స్ క్రోడీకరణ", "30ని: జాతీయ నియామకాలు, అవార్డులు & సదస్సులు"],
+        remarks: "EO Paper-I Exclusive" },
+      { day: 34, date: "2027-01-03", displayDate: "Jan 3, 2027", duration: "3.0 Hours", phase: "phase2",
+        subjects: "Indian Economy Overlap; EO Paper-II Revision; Current Affairs",
+        subjectsTe: "భారత ఆర్థిక వ్యవస్థ; EO పేపర్-II రివిజన్; కరెంట్ అఫైర్స్",
+        topics: ["90m: National Income, Planning/NITI Aayog, Monetary Policy & Union Budget", "60m: Comparative Table: Vaishnava vs Saiva vs Sakteya Agamas", "30m: Week 5 Checkpoint: Polity + Economy 50-MCQ Test"],
+        topicsTe: ["90ని: జాతీయాదాయం, నీతి ఆయోగ్, ద్రవ్య విధానం & కేంద్ర బడ్జెట్", "60ని: వైష్ణవ vs శైవ vs శాక్తేయ ఆగమాల పోలిక పట్టిక", "30ని: 5వ వారం చెక్‌పాయింట్: పాలిటీ + ఎకానమీ 50-MCQ టెస్ట్"],
+        remarks: "Week 5 Checkpoint" },
+      { day: 35, date: "2027-01-04", displayDate: "Jan 4, 2027", duration: "3.0 Hours", phase: "phase2",
+        subjects: "AP Economy Overlap; EO Paper-II Revision; Mental Ability",
+        subjectsTe: "AP ఆర్థిక వ్యవస్థ; EO పేపర్-II రివిజన్; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: AP GSDP, Agriculture/Allied Sectors, Industries & AP Socio-Economic Survey", "60m: Comparative Table: Advaita, Vishishtadvaita, Dvaita & Veera Saiva", "30m: Data Analysis: Bar Graphs"],
+        topicsTe: ["90ని: AP GSDP, వ్యవసాయం, పరిశ్రమలు & AP సామాజిక-ఆర్థిక సర్వే", "60ని: అద్వైత, విశిష్టాద్వైత, ద్వైత & వీరశైవ సిద్ధాంతాల పోలిక పట్టిక", "30ని: డేటా విశ్లేషణ: బార్ గ్రాఫ్‌లు (Bar Graphs)"],
+        remarks: "Group 2 Mains + EO-I" },
+      { day: 36, date: "2027-01-05", displayDate: "Jan 5, 2027", duration: "3.0 Hours", phase: "phase2",
+        subjects: "Disaster Management; EO Paper-II Practice; Mental Ability",
+        subjectsTe: "విపత్తు నిర్వహణ; EO పేపర్-II ప్రాక్టీస్; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Hazard Vulnerability, Mitigation, NDMA/SDMA & Remote Sensing/GIS", "60m: 50 Mixed EO Paper-II MCQs + Error Log", "30m: Data Analysis: Line Charts"],
+        topicsTe: ["90ని: విపత్తుల తీవ్రత, నివారణ, NDMA/SDMA & రిమోట్ సెన్సింగ్/GIS", "60ని: 50 మిక్స్‌డ్ EO పేపర్-II MCQలు + తప్పుల నమోదు", "30ని: డేటా విశ్లేషణ: లైన్ చార్ట్‌లు (Line Charts)"],
+        remarks: "EO Paper-I Exclusive" },
+      { day: 37, date: "2027-01-06", displayDate: "Jan 6, 2027", duration: "3.0 Hours", phase: "phase2",
+        subjects: "Environment & Sustainable Dev; EO Paper-II Practice; Mental Ability",
+        subjectsTe: "పర్యావరణం & సుస్థిర అభివృద్ధి; EO పేపర్-II ప్రాక్టీస్; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Ecology, Biodiversity, Climate Change, Pollution & UN SDGs", "60m: 50 Mixed EO Paper-II MCQs + Error Log", "30m: Data Analysis: Pie Charts"],
+        topicsTe: ["90ని: జీవావరణ శాస్త్రం, జీవవైవిధ్యం, వాతావరణ మార్పులు & UN SDGs", "60ని: 50 మిక్స్‌డ్ EO పేపర్-II MCQలు + తప్పుల నమోదు", "30ని: డేటా విశ్లేషణ: పై చార్ట్‌లు (Pie Charts)"],
+        remarks: "Overlap Core" },
+      { day: 38, date: "2027-01-07", displayDate: "Jan 7, 2027", duration: "3.0 Hours", phase: "phase2",
+        subjects: "General Science & Tech; EO Paper-II Revision; Mental Ability",
+        subjectsTe: "సైన్స్ & టెక్నాలజీ; EO పేపర్-II రివిజన్; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Everyday Science, ISRO Space Missions, ICT & Biotechnology", "60m: Revise Temple Income, Budget & Encroachment Sections", "30m: Data Analysis: Mean, Median & Mode"],
+        topicsTe: ["90ని: నిత్యజీవితంలో సైన్స్, ISRO అంతరిక్ష ప్రయోగాలు, ICT & బయోటెక్నాలజీ", "60ని: దేవాలయ ఆదాయం, బడ్జెట్ & ఆక్రమణల సెక్షన్ల రివిజన్", "30ని: డేటా విశ్లేషణ: అంకమధ్యమం, మధ్యగతం & బాహుళకం"],
+        remarks: "Group 2 Mains + EO-I" },
+      { day: 39, date: "2027-01-08", displayDate: "Jan 8, 2027", duration: "3.0 Hours", phase: "phase2",
+        subjects: "History Revision (Ancient); EO Paper-II Revision; Current Affairs",
+        subjectsTe: "చరిత్ర రివిజన్ (ప్రాచీన); EO పేపర్-II రివిజన్; కరెంట్ అఫైర్స్",
+        topics: ["90m: Full Revision: Indus Valley to Harshavardhana + 40 MCQs", "60m: Full Revision: Ramayanam & Mahabharatham Kandas/Parvas", "30m: Jan 2027 Current Affairs (Week 1)"],
+        topicsTe: ["90ని: పూర్తి రివిజన్: సింధు నాగరికత నుండి హర్షవర్ధనుడి వరకు + 40 MCQలు", "60ని: పూర్తి రివిజన్: రామాయణం & మహాభారతం కాండలు/పర్వాలు", "30ని: జనవరి 2027 కరెంట్ అఫైర్స్ (1వ వారం)"],
+        remarks: "Revision Cycle 1" },
+      { day: 40, date: "2027-01-09", displayDate: "Jan 9, 2027", duration: "3.0 Hours", phase: "phase2",
+        subjects: "History Revision (Medieval); EO Paper-II Revision; Current Affairs",
+        subjectsTe: "చరిత్ర రివిజన్ (మధ్యయుగ); EO పేపర్-II రివిజన్; కరెంట్ అఫైర్స్",
+        topics: ["90m: Full Revision: South Indian Kingdoms, Sultanate & Mughals + 40 MCQs", "60m: Full Revision: Bhagavatham, Puranas & Bhakti Saints", "30m: Jan 2027 Current Affairs (Week 2)"],
+        topicsTe: ["90ని: పూర్తి రివిజన్: దక్షిణ భారత రాజ్యాలు, సుల్తానేట్ & మొఘలులు + 40 MCQలు", "60ని: పూర్తి రివిజన్: భాగవతం, పురాణాలు & భక్తి కవులు", "30ని: జనవరి 2027 కరెంట్ అఫైర్స్ (2వ వారం)"],
+        remarks: "Revision Cycle 1" },
+      { day: 41, date: "2027-01-10", displayDate: "Jan 10, 2027", duration: "3.0 Hours", phase: "phase2",
+        subjects: "History Revision (Modern); EO Paper-II Practice; Current Affairs",
+        subjectsTe: "చరిత్ర రివిజన్ (ఆధునిక); EO పేపర్-II ప్రాక్టీస్; కరెంట్ అఫైర్స్",
+        topics: ["90m: Full Revision: 1857 Revolt, Reformers & National Movement + 40 MCQs", "60m: Full-Length EO Paper-II Sectional Drill (60 MCQs)", "30m: Week 6 Checkpoint: Error Log Review"],
+        topicsTe: ["90ని: పూర్తి రివిజన్: 1857 తిరుగుబాటు, సంస్కర్తలు & జాతీయోద్యమం + 40 MCQలు", "60ని: EO పేపర్-II సెక్షనల్ ప్రాక్టీస్ (60 MCQలు)", "30ని: 6వ వారం చెక్‌పాయింట్: తప్పుల డైరీ సమీక్ష"],
+        remarks: "Week 6 Checkpoint" },
+      { day: 42, date: "2027-01-11", displayDate: "Jan 11, 2027", duration: "3.0 Hours", phase: "phase2",
+        subjects: "Geography Revision (Physical/India); EO Paper-II Revision; Mental Ability",
+        subjectsTe: "జాగ్రఫీ రివిజన్ (భారత్); EO పేపర్-II రివిజన్; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Full Revision: Physiography, Rivers, Climate, Soils & Resources + 40 MCQs", "60m: Full Revision: Vedas, Upanishads & Philosophies", "30m: Mixed Series, Coding & Blood Relations Drill"],
+        topicsTe: ["90ని: పూర్తి రివిజన్: భారత నైసర్గిక స్వరూపం, నదులు, నేలలు & వనరులు + 40 MCQలు", "60ని: పూర్తి రివిజన్: వేదాలు, ఉపనిషత్తులు & తత్వశాస్త్రాలు", "30ని: సిరీస్, కోడింగ్ & రక్త సంబంధాల ప్రాక్టీస్"],
+        remarks: "Revision Cycle 1" },
+      { day: 43, date: "2027-01-12", displayDate: "Jan 12, 2027", duration: "3.0 Hours", phase: "phase2",
+        subjects: "Geography Revision (AP); EO Paper-II Revision; Mental Ability",
+        subjectsTe: "AP జాగ్రఫీ రివిజన్; EO పేపర్-II రివిజన్; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Full Revision: AP Rivers, Soils, Minerals, Industries & Census + 40 MCQs", "60m: Full Revision: Agamas, Fine Arts & Hindu Festivals", "30m: Mixed Arithmetic (Percentages, Ratios, Averages, SI/CI)"],
+        topicsTe: ["90ని: పూర్తి రివిజన్: AP నదులు, నేలలు, ఖనిజాలు, పరిశ్రమలు & జనాభా + 40 MCQలు", "60ని: పూర్తి రివిజన్: ఆగమాలు, లలిత కళలు & హిందూ పండుగలు", "30ని: అంకగణితం మిక్స్‌డ్ ప్రాక్టీస్ (శాతాలు, నిష్పత్తులు, సగటు, వడ్డీ)"],
+        remarks: "Revision Cycle 1" },
+      { day: 44, date: "2027-01-13", displayDate: "Jan 13, 2027", duration: "3.0 Hours", phase: "phase2",
+        subjects: "Society Revision (Structure/Issues); EO Paper-II Revision; Mental Ability",
+        subjectsTe: "సొసైటీ రివిజన్ (నిర్మాణం/సమస్యలు); EO పేపర్-II రివిజన్; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Full Revision: Social Structure & Contemporary Social Issues + 40 MCQs", "60m: Full Revision: Hindu Joint Family, Adoption & Succession", "30m: Mixed Logical Reasoning (Assumptions, Arguments, Conclusions)"],
+        topicsTe: ["90ని: పూర్తి రివిజన్: సామాజిక నిర్మాణం & సమకాలీన సామాజిక సమస్యలు + 40 MCQలు", "60ని: పూర్తి రివిజన్: హిందూ ఉమ్మడి కుటుంబం, దత్తత & వారసత్వం", "30ని: లాజికల్ రీజనింగ్ మిక్స్‌డ్ ప్రాక్టీస్"],
+        remarks: "Revision Cycle 1" },
+      { day: 45, date: "2027-01-14", displayDate: "Jan 14, 2027", duration: "3.0 Hours", phase: "phase2",
+        subjects: "Society Revision (Welfare); EO Paper-II Revision; Mental Ability",
+        subjectsTe: "సొసైటీ రివిజన్ (సంక్షేమం); EO పేపర్-II రివిజన్; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Full Revision: Constitutional Safeguards & Welfare Schemes + 40 MCQs", "60m: Full Revision: Endowments Act 30/1987 & ROR Land Rules", "30m: Mixed Data Interpretation (Tables, Charts, Mean/Median/Mode)"],
+        topicsTe: ["90ని: పూర్తి రివిజన్: రాజ్యాంగ రక్షణలు & సంక్షేమ పథకాలు + 40 MCQలు", "60ని: పూర్తి రివిజన్: దేవాదాయ చట్టం 30/1987 & ROR భూ నియమాలు", "30ని: డేటా ఇంటర్‌ప్రెటేషన్ మిక్స్‌డ్ ప్రాక్టీస్"],
+        remarks: "Revision Cycle 1" },
+      { day: 46, date: "2027-01-15", displayDate: "Jan 15, 2027", duration: "3.0 Hours", phase: "phase2",
+        subjects: "Polity & Governance Revision; EO Paper-II Practice; Current Affairs",
+        subjectsTe: "పాలిటీ & పాలన రివిజన్; EO పేపర్-II ప్రాక్టీస్; కరెంట్ అఫైర్స్",
+        topics: ["90m: Full Revision: Constitution, Local Bodies & AP Governance + 40 MCQs", "60m: 50 EO Paper-II MCQs under Timed Conditions", "30m: Jan 2027 Current Affairs (Week 3)"],
+        topicsTe: ["90ని: పూర్తి రివిజన్: రాజ్యాంగం, స్థానిక సంస్థలు & AP పాలన + 40 MCQలు", "60ని: టైమ్డ్ కండిషన్స్‌లో 50 EO పేపర్-II MCQలు", "30ని: జనవరి 2027 కరెంట్ అఫైర్స్ (3వ వారం)"],
+        remarks: "Consolidation" },
+      { day: 47, date: "2027-01-16", displayDate: "Jan 16, 2027", duration: "3.0 Hours", phase: "phase2",
+        subjects: "Economy & S&T Revision; EO Paper-II Practice; Current Affairs",
+        subjectsTe: "ఎకానమీ & S&T రివిజన్; EO పేపర్-II ప్రాక్టీస్; కరెంట్ అఫైర్స్",
+        topics: ["90m: Full Revision: AP Economy, Environment & S&T + 40 MCQs", "60m: 50 EO Paper-II MCQs under Timed Conditions", "30m: Sports, Science & Environment CA Roundup"],
+        topicsTe: ["90ని: పూర్తి రివిజన్: AP ఎకానమీ, పర్యావరణం & S&T + 40 MCQలు", "60ని: టైమ్డ్ కండిషన్స్‌లో 50 EO పేపర్-II MCQలు", "30ని: క్రీడలు, సైన్స్ & పర్యావరణ కరెంట్ అఫైర్స్"],
+        remarks: "Consolidation" },
+      { day: 48, date: "2027-01-17", displayDate: "Jan 17, 2027", duration: "3.0 Hours", phase: "phase2",
+        subjects: "Cross-Subject Overlap Drill; EO Paper-II Synthesis; Current Affairs",
+        subjectsTe: "క్రాస్-సబ్జెక్ట్ ఓవర్‌ల్యాప్ డ్రిల్; EO పేపర్-II సమీక్ష; కరెంట్ అఫైర్స్",
+        topics: ["90m: 75 Mixed MCQs across History, Geography & Indian Society", "60m: Review All EO Paper-II Marked Errors & Confusing Terms", "30m: Week 7 Checkpoint: 8-Month CA Timeline Review"],
+        topicsTe: ["90ని: చరిత్ర, జాగ్రఫీ & ఇండియన్ సొసైటీ నుండి 75 మిక్స్‌డ్ MCQలు", "60ని: EO పేపర్-II లో మార్క్ చేసిన తప్పులు & కఠిన పదాల సమీక్ష", "30ని: 7వ వారం చెక్‌పాయింట్: 8 నెలల కరెంట్ అఫైర్స్ సమీక్ష"],
+        remarks: "Week 7 Checkpoint" },
+      { day: 49, date: "2027-01-18", displayDate: "Jan 18, 2027", duration: "3.0 Hours", phase: "phase2",
+        subjects: "Group 2 Prelims Mock Test 1; Mock Analysis; Mental Ability",
+        subjectsTe: "గ్రూప్-2 ప్రిలిమ్స్ మాక్ టెస్ట్ 1; విశ్లేషణ; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Timed 100-MCQ Mini-Mock (History, Geography, Society, CA, Aptitude)", "60m: Detailed Error Analysis (1/3rd Negative Marking Audit)", "30m: Speed Drill on Weak Aptitude Topics"],
+        topicsTe: ["90ని: టైమ్డ్ 100-MCQ మినీ-మాక్ (చరిత్ర, జాగ్రఫీ, సొసైటీ, CA, ఆప్టిట్యూడ్)", "60ని: వివరణాత్మక తప్పుల విశ్లేషణ (1/3వ వంతు నెగటివ్ మార్కింగ్ ఆడిట్)", "30ని: బలహీనమైన ఆప్టిట్యూడ్ అంశాలపై స్పీడ్ డ్రిల్"],
+        remarks: "Mock Sprint Begins" },
+      { day: 50, date: "2027-01-19", displayDate: "Jan 19, 2027", duration: "3.0 Hours", phase: "phase2",
+        subjects: "EO Full Practice; Weak-Area Repair; Mental Ability",
+        subjectsTe: "EO ఫుల్ ప్రాక్టీస్; బలహీన అంశాల సవరణ; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Re-study Top 3 Weak Overlap Topics from Mock 1", "60m: Timed 75-MCQ EO Paper-II Sectional Test", "30m: Timed 25-Question Data Analysis Set"],
+        topicsTe: ["90ని: మాక్ 1 లో తక్కువ స్కోర్ వచ్చిన 3 ఓవర్‌ల్యాప్ అంశాలను మళ్ళీ చదవండి", "60ని: టైమ్డ్ 75-MCQ EO పేపర్-II సెక్షనల్ టెస్ట్", "30ని: టైమ్డ్ 25-ప్రశ్నల డేటా విశ్లేషణ సెట్"],
+        remarks: "Phase 2 Complete" },
+      { day: 51, date: "2027-01-20", displayDate: "Jan 20, 2027", duration: "3.0 Hours", phase: "phase3",
+        subjects: "History & Society Rapid Sprint; EO Paper-II Drills; Mental Ability",
+        subjectsTe: "చరిత్ర & సొసైటీ రాపిడ్ స్ప్రింట్; EO పేపర్-II డ్రిల్స్; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: High-Yield Chronology, Dynasties & Reformers + 60 MCQs", "60m: 45 EO Paper-II MCQs (Epics, Puranas & Agamas)", "30m: Timed 25-Question Reasoning Set"],
+        topicsTe: ["90ని: ముఖ్య కాలక్రమాలు, రాజవంశాలు & సంస్కర్తలు + 60 MCQలు", "60ని: 45 EO పేపర్-II MCQలు (ఇతిహాసాలు, పురాణాలు & ఆగమాలు)", "30ని: టైమ్డ్ 25-ప్రశ్నల రీజనింగ్ సెట్"],
+        remarks: "Phase 3 Sprint" },
+      { day: 52, date: "2027-01-21", displayDate: "Jan 21, 2027", duration: "3.0 Hours", phase: "phase3",
+        subjects: "History & Society Rapid Sprint; EO Paper-II Drills; Mental Ability",
+        subjectsTe: "చరిత్ర & సొసైటీ రాపిడ్ స్ప్రింట్; EO పేపర్-II డ్రిల్స్; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: High-Yield Indian Society Articles, Commissions & Schemes + 60 MCQs", "60m: 45 EO Paper-II MCQs (Endowments Act & Hindu Law)", "30m: Timed 25-Question Numeracy Set"],
+        topicsTe: ["90ని: ఇండియన్ సొసైటీ ఆర్టికల్స్, కమిషన్లు & పథకాలు + 60 MCQలు", "60ని: 45 EO పేపర్-II MCQలు (దేవాదాయ చట్టం & హిందూ చట్టం)", "30ని: టైమ్డ్ 25-ప్రశ్నల న్యూమరసీ సెట్"],
+        remarks: "Phase 3 Sprint" },
+      { day: 53, date: "2027-01-22", displayDate: "Jan 22, 2027", duration: "3.0 Hours", phase: "phase3",
+        subjects: "Geography Rapid Sprint; EO Paper-II Revision; Current Affairs",
+        subjectsTe: "జాగ్రఫీ రాపిడ్ స్ప్రింట్; EO పేపర్-II రివిజన్; కరెంట్ అఫైర్స్",
+        topics: ["90m: High-Yield India & AP Maps, Rivers, Projects & Minerals + 60 MCQs", "60m: Revise Philosophies, Bhakti Saints & Temple Architecture", "30m: Jan 2027 Current Affairs (Week 4)"],
+        topicsTe: ["90ని: భారత్ & AP మ్యాప్స్, నదులు, ప్రాజెక్టులు & ఖనిజాలు + 60 MCQలు", "60ని: తత్వశాస్త్రాలు, భక్తి కవులు & దేవాలయ నిర్మాణ శైలి రివిజన్", "30ని: జనవరి 2027 కరెంట్ అఫైర్స్ (4వ వారం)"],
+        remarks: "Phase 3 Sprint" },
+      { day: 54, date: "2027-01-23", displayDate: "Jan 23, 2027", duration: "3.0 Hours", phase: "phase3",
+        subjects: "Polity & Economy Rapid Sprint; EO Paper-II Revision; Current Affairs",
+        subjectsTe: "పాలిటీ & ఎకానమీ రాపిడ్ స్ప్రింట్; EO పేపర్-II రివిజన్; కరెంట్ అఫైర్స్",
+        topics: ["90m: High-Yield Articles, Amendments, AP Survey & Budget Facts + 60 MCQs", "60m: Revise Endowments Act Secs 29, 57, 75–86 One-Liners", "30m: AP State Current Affairs Consolidation (Last 6 Months)"],
+        topicsTe: ["90ని: ముఖ్య ఆర్టికల్స్, సవరణలు, AP సర్వే & బడ్జెట్ అంశాలు + 60 MCQలు", "60ని: దేవాదాయ చట్టం సెక్షన్లు 29, 57, 75–86 వన్-లైనర్ రివిజన్", "30ని: గత 6 నెలల AP రాష్ట్ర కరెంట్ అఫైర్స్ క్రోడీకరణ"],
+        remarks: "Phase 3 Sprint" },
+      { day: 55, date: "2027-01-24", displayDate: "Jan 24, 2027", duration: "3.0 Hours", phase: "phase3",
+        subjects: "Group 2 Prelims Mock Test 2; Mock Analysis; Current Affairs",
+        subjectsTe: "గ్రూప్-2 ప్రిలిమ్స్ మాక్ టెస్ట్ 2; విశ్లేషణ; కరెంట్ అఫైర్స్",
+        topics: ["90m: Timed 100-MCQ Full Syllabus Practice Test", "60m: Detailed Error Analysis & Negative-Marking Control Audit", "30m: Week 8 Checkpoint: National & International CA Recap"],
+        topicsTe: ["90ని: టైమ్డ్ 100-MCQ ఫుల్ సిలబస్ ప్రాక్టీస్ టెస్ట్", "60ని: వివరణాత్మక తప్పుల విశ్లేషణ & నెగటివ్ మార్కింగ్ నియంత్రణ", "30ని: 8వ వారం చెక్‌పాయింట్: జాతీయ & అంతర్జాతీయ CA పునశ్చరణ"],
+        remarks: "Week 8 Checkpoint" },
+      { day: 56, date: "2027-01-25", displayDate: "Jan 25, 2027", duration: "3.0 Hours", phase: "phase3",
+        subjects: "S&T & Environment Sprint; EO Paper-II Drills; Mental Ability",
+        subjectsTe: "S&T & పర్యావరణ స్ప్రింట్; EO పేపర్-II డ్రిల్స్; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Ecology, Climate Treaties, Space & Digital India + 60 MCQs", "60m: 50 Mixed EO Paper-II MCQs + Weak-Point Notes", "30m: High-Speed Calculation & Elimination Shortcuts"],
+        topicsTe: ["90ని: జీవావరణం, వాతావరణ ఒప్పందాలు, అంతరిక్షం & డిజిటల్ ఇండియా + 60 MCQలు", "60ని: 50 మిక్స్‌డ్ EO పేపర్-II MCQలు + బలహీన అంశాల నోట్స్", "30ని: వేగవంతమైన గణన & ఎలిమినేషన్ షార్ట్‌కట్‌లు"],
+        remarks: "Phase 3 Sprint" },
+      { day: 57, date: "2027-01-26", displayDate: "Jan 26, 2027", duration: "3.0 Hours", phase: "phase3",
+        subjects: "AP Cultural & Modern History; EO Paper-II Drills; Mental Ability",
+        subjectsTe: "AP సాంస్కృతిక & ఆధునిక చరిత్ర; EO పేపర్-II డ్రిల్స్; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: AP Cultural Heritage, Satavahanas/Kakatiyas/Vijayanagara & Freedom Struggle", "60m: 50 Mixed EO Paper-II MCQs + Weak-Point Notes", "30m: Mixed DI & Logical Reasoning Timed Drill"],
+        topicsTe: ["90ని: AP సాంస్కృతిక వారసత్వం, శాతవాహనులు/కాకతీయులు/విజయనగర & స్వాతంత్ర్య పోరాటం", "60ని: 50 మిక్స్‌డ్ EO పేపర్-II MCQలు + బలహీన అంశాల నోట్స్", "30ని: మిక్స్‌డ్ DI & లాజికల్ రీజనింగ్ టైమ్డ్ డ్రిల్"],
+        remarks: "Overlap Core" },
+      { day: 58, date: "2027-01-27", displayDate: "Jan 27, 2027", duration: "3.0 Hours", phase: "phase3",
+        subjects: "Group 2 Prelims Mock Test 3; Mock Analysis; Mental Ability",
+        subjectsTe: "గ్రూప్-2 ప్రిలిమ్స్ మాక్ టెస్ట్ 3; విశ్లేషణ; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Timed 100-MCQ Full Syllabus Practice Test", "60m: Detailed Error Analysis & Guess-Accuracy Review", "30m: Revise All Quantitative Formulas & Reasoning Rules"],
+        topicsTe: ["90ని: టైమ్డ్ 100-MCQ ఫుల్ సిలబస్ ప్రాక్టీస్ టెస్ట్", "60ని: వివరణాత్మక తప్పుల విశ్లేషణ & ఖచ్చితత్వ సమీక్ష", "30ని: అన్ని క్వాంటిటేటివ్ ఫార్ములాలు & రీజనింగ్ నియమాల రివిజన్"],
+        remarks: "Mock Sprint" },
+      { day: 59, date: "2027-01-28", displayDate: "Jan 28, 2027", duration: "3.0 Hours", phase: "phase3",
+        subjects: "Weak-Topic Elimination; EO Paper-II Full Drill; Mental Ability",
+        subjectsTe: "బలహీన అంశాల సవరణ; EO పేపర్-II ఫుల్ డ్రిల్; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Targeted Revision of Lowest-Scoring GS Topics", "60m: Timed 75-MCQ EO Paper-II Practice Paper", "30m: 25 Mixed Mental Ability Questions under 25 Mins"],
+        topicsTe: ["90ని: తక్కువ మార్కులు వస్తున్న GS అంశాలపై ప్రత్యేక రివిజన్", "60ని: టైమ్డ్ 75-MCQ EO పేపర్-II ప్రాక్టీస్ పేపర్", "30ని: 25 నిమిషాల్లో 25 మిక్స్‌డ్ మెంటల్ ఎబిలిటీ ప్రశ్నలు"],
+        remarks: "Accuracy Focus" },
+      { day: 60, date: "2027-01-29", displayDate: "Jan 29, 2027", duration: "3.0 Hours", phase: "phase3",
+        subjects: "Indian Society & Welfare Sprint; EO Paper-II Revision; Current Affairs",
+        subjectsTe: "ఇండియన్ సొసైటీ & సంక్షేమ స్ప్రింట్; EO పేపర్-II రివిజన్; కరెంట్ అఫైర్స్",
+        topics: ["90m: Rapid Fire: Social Issues, Welfare Mechanisms & AP Schemes + 60 MCQs", "60m: Rapid Revision of Ramayanam, Mahabharatham & Bhagavatham", "30m: Jan 2027 Full Monthly Current Affairs Roundup"],
+        topicsTe: ["90ని: రాపిడ్ ఫైర్: సామాజిక సమస్యలు, సంక్షేమ యంత్రాంగం & AP పథకాలు + 60 MCQలు", "60ని: రామాయణం, మహాభారతం & భాగవతం వేగవంతమైన రివిజన్", "30ని: జనవరి 2027 పూర్తి నెలవారీ కరెంట్ అఫైర్స్ సమీక్ష"],
+        remarks: "High Weightage" },
+      { day: 61, date: "2027-01-30", displayDate: "Jan 30, 2027", duration: "3.0 Hours", phase: "phase3",
+        subjects: "Group 2 Prelims Mock Test 4; Mock Analysis; Current Affairs",
+        subjectsTe: "గ్రూప్-2 ప్రిలిమ్స్ మాక్ టెస్ట్ 4; విశ్లేషణ; కరెంట్ అఫైర్స్",
+        topics: ["90m: Timed 100-MCQ Full Syllabus Practice Test", "60m: Detailed Error Analysis & Concept Gap Fix", "30m: Awards, Books/Authors, Indexes & Sports CA"],
+        topicsTe: ["90ని: టైమ్డ్ 100-MCQ ఫుల్ సిలబస్ ప్రాక్టీస్ టెస్ట్", "60ని: వివరణాత్మక తప్పుల విశ్లేషణ & లోపాల సవరణ", "30ని: అవార్డులు, పుస్తకాలు-రచయితలు, సూచీలు & క్రీడల CA"],
+        remarks: "Mock Sprint" },
+      { day: 62, date: "2027-01-31", displayDate: "Jan 31, 2027", duration: "3.0 Hours", phase: "phase3",
+        subjects: "Geography & Disaster Mgmt Sprint; EO Paper-II Revision; Current Affairs",
+        subjectsTe: "జాగ్రఫీ & విపత్తు నిర్వహణ స్ప్రింట్; EO పేపర్-II రివిజన్; కరెంట్ అఫైర్స్",
+        topics: ["90m: Rapid Fire: Indian/AP Geography & Disaster Management + 60 MCQs", "60m: Rapid Revision of Agamas, Philosophies & Hindu Family Law", "30m: Week 9 Checkpoint: Error Log Master Review"],
+        topicsTe: ["90ని: రాపిడ్ ఫైర్: భారత/AP జాగ్రఫీ & విపత్తు నిర్వహణ + 60 MCQలు", "60ని: ఆగమాలు, తత్వశాస్త్రాలు & హిందూ కుటుంబ చట్టాల రివిజన్", "30ని: 9వ వారం చెక్‌పాయింట్: తప్పుల డైరీ మాస్టర్ రివ్యూ"],
+        remarks: "Week 9 Checkpoint" },
+      { day: 63, date: "2027-02-01", displayDate: "Feb 1, 2027", duration: "3.0 Hours", phase: "phase3",
+        subjects: "History Full Revision; EO Paper-II Revision; Mental Ability",
+        subjectsTe: "చరిత్ర పూర్తి రివిజన్; EO పేపర్-II రివిజన్; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Condensed Short Notes: Ancient, Medieval & Modern History", "60m: Condensed Short Notes: AP Endowments Act 30/1987", "30m: Daily 25-MCQ Mental Ability Sprint"],
+        topicsTe: ["90ని: సంక్షిప్త షార్ట్ నోట్స్: ప్రాచీన, మధ్యయుగ & ఆధునిక చరిత్ర", "60ని: సంక్షిప్త షార్ట్ నోట్స్: AP దేవాదాయ చట్టం 30/1987", "30ని: రోజువారీ 25-MCQ మెంటల్ ఎబిలిటీ స్ప్రింట్"],
+        remarks: "Final 2 Weeks" },
+      { day: 64, date: "2027-02-02", displayDate: "Feb 2, 2027", duration: "3.0 Hours", phase: "phase3",
+        subjects: "Group 2 Prelims Mock Test 5; Mock Analysis; Mental Ability",
+        subjectsTe: "గ్రూప్-2 ప్రిలిమ్స్ మాక్ టెస్ట్ 5; విశ్లేషణ; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Timed 100-MCQ Full Syllabus Practice Test", "60m: Detailed Error Analysis & Elimination Strategy", "30m: Daily 25-MCQ Mental Ability Sprint"],
+        topicsTe: ["90ని: టైమ్డ్ 100-MCQ ఫుల్ సిలబస్ ప్రాక్టీస్ టెస్ట్", "60ని: వివరణాత్మక తప్పుల విశ్లేషణ & ఎలిమినేషన్ వ్యూహం", "30ని: రోజువారీ 25-MCQ మెంటల్ ఎబిలిటీ స్ప్రింట్"],
+        remarks: "Mock Sprint" },
+      { day: 65, date: "2027-02-03", displayDate: "Feb 3, 2027", duration: "3.0 Hours", phase: "phase3",
+        subjects: "Indian Society Full Revision; EO Paper-II Drills; Mental Ability",
+        subjectsTe: "ఇండియన్ సొసైటీ పూర్తి రివిజన్; EO పేపర్-II డ్రిల్స్; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Condensed Short Notes: Indian Society & Welfare Schemes", "60m: 50 High-Probability EO Paper-II MCQs", "30m: Daily 25-MCQ Mental Ability Sprint"],
+        topicsTe: ["90ని: సంక్షిప్త షార్ట్ నోట్స్: ఇండియన్ సొసైటీ & సంక్షేమ పథకాలు", "60ని: 50 అత్యంత ముఖ్యమైన EO పేపర్-II MCQలు", "30ని: రోజువారీ 25-MCQ మెంటల్ ఎబిలిటీ స్ప్రింట్"],
+        remarks: "Final 2 Weeks" },
+      { day: 66, date: "2027-02-04", displayDate: "Feb 4, 2027", duration: "3.0 Hours", phase: "phase3",
+        subjects: "Geography Full Revision; EO Paper-II Drills; Mental Ability",
+        subjectsTe: "జాగ్రఫీ పూర్తి రివిజన్; EO పేపర్-II డ్రిల్స్; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Condensed Short Notes: Physical, Indian & AP Geography", "60m: 50 High-Probability EO Paper-II MCQs", "30m: Daily 25-MCQ Mental Ability Sprint"],
+        topicsTe: ["90ని: సంక్షిప్త షార్ట్ నోట్స్: భౌతిక, భారత & AP జాగ్రఫీ", "60ని: 50 అత్యంత ముఖ్యమైన EO పేపర్-II MCQలు", "30ని: రోజువారీ 25-MCQ మెంటల్ ఎబిలిటీ స్ప్రింట్"],
+        remarks: "Final 2 Weeks" },
+      { day: 67, date: "2027-02-05", displayDate: "Feb 5, 2027", duration: "3.0 Hours", phase: "phase3",
+        subjects: "Group 2 Prelims Mock Test 6; Mock Analysis; Current Affairs",
+        subjectsTe: "గ్రూప్-2 ప్రిలిమ్స్ మాక్ టెస్ట్ 6; విశ్లేషణ; కరెంట్ అఫైర్స్",
+        topics: ["90m: Timed 100-MCQ Full Syllabus Practice Test", "60m: Detailed Error Analysis & Weak-Fact Fix", "30m: Feb 2027 Week 1 Current Affairs + AP Updates"],
+        topicsTe: ["90ని: టైమ్డ్ 100-MCQ ఫుల్ సిలబస్ ప్రాక్టీస్ టెస్ట్", "60ని: వివరణాత్మక తప్పుల విశ్లేషణ & ముఖ్య అంశాల సవరణ", "30ని: ఫిబ్రవరి 2027 1వ వారం కరెంట్ అఫైర్స్ + AP అప్‌డేట్స్"],
+        remarks: "Mock Sprint" },
+      { day: 68, date: "2027-02-06", displayDate: "Feb 6, 2027", duration: "3.0 Hours", phase: "phase3",
+        subjects: "Polity, Economy & S&T Revision; EO Paper-II Revision; Current Affairs",
+        subjectsTe: "పాలిటీ, ఎకానమీ & S&T రివిజన్; EO పేపర్-II రివిజన్; కరెంట్ అఫైర్స్",
+        topics: ["90m: Condensed Short Notes: Polity, AP Economy & S&T/Environment", "60m: One-Liner Master Sheet: Epics, Puranas & Agamas", "30m: Last 6 Months Government Schemes & Policies Recap"],
+        topicsTe: ["90ని: సంక్షిప్త షార్ట్ నోట్స్: పాలిటీ, AP ఎకానమీ & S&T/పర్యావరణం", "60ని: వన్-లైనర్ మాస్టర్ షీట్: ఇతిహాసాలు, పురాణాలు & ఆగమాలు", "30ని: గత 6 నెలల ప్రభుత్వ పథకాలు & విధానాల పునశ్చరణ"],
+        remarks: "Final Stretch" },
+      { day: 69, date: "2027-02-07", displayDate: "Feb 7, 2027", duration: "3.0 Hours", phase: "phase3",
+        subjects: "Full Syllabus Mixed Drill; EO Paper-II Revision; Current Affairs",
+        subjectsTe: "ఫుల్ సిలబస్ మిక్స్‌డ్ డ్రిల్; EO పేపర్-II రివిజన్; కరెంట్ అఫైర్స్",
+        topics: ["90m: 90 Mixed MCQs (30 History + 30 Geography + 30 Society)", "60m: One-Liner Master Sheet: Endowments Act & Hindu Law", "30m: Week 10 Checkpoint: Current Affairs Rapid Recall"],
+        topicsTe: ["90ని: 90 మిక్స్‌డ్ MCQలు (30 చరిత్ర + 30 జాగ్రఫీ + 30 సొసైటీ)", "60ని: వన్-లైనర్ మాస్టర్ షీట్: దేవాదాయ చట్టం & హిందూ చట్టం", "30ని: 10వ వారం చెక్‌పాయింట్: కరెంట్ అఫైర్స్ రాపిడ్ రీకాల్"],
+        remarks: "Week 10 Checkpoint" },
+      { day: 70, date: "2027-02-08", displayDate: "Feb 8, 2027", duration: "3.0 Hours", phase: "phase3",
+        subjects: "Group 2 Prelims Mock Test 7; Mock Analysis; Mental Ability",
+        subjectsTe: "గ్రూప్-2 ప్రిలిమ్స్ మాక్ టెస్ట్ 7; విశ్లేషణ; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Timed 100-MCQ Full Syllabus Practice Test", "60m: Detailed Error Analysis & Time-Management Check", "30m: Formula Sheet & Data Interpretation Quick Drill"],
+        topicsTe: ["90ని: టైమ్డ్ 100-MCQ ఫుల్ సిలబస్ ప్రాక్టీస్ టెస్ట్", "60ని: వివరణాత్మక తప్పుల విశ్లేషణ & సమయపాలన తనిఖీ", "30ని: ఫార్ములా షీట్ & డేటా ఇంటర్‌ప్రెటేషన్ క్విక్ డ్రిల్"],
+        remarks: "Final Week" },
+      { day: 71, date: "2027-02-09", displayDate: "Feb 9, 2027", duration: "3.0 Hours", phase: "phase3",
+        subjects: "History & Society Final Pass; EO Paper-II Final Pass; Mental Ability",
+        subjectsTe: "చరిత్ర & సొసైటీ తుది రివిజన్; EO పేపర్-II రివిజన్; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Final Pass: History Timelines & Indian Society Welfare Articles", "60m: Final Pass: Hindu Philosophy, Bhakti Saints & Fine Arts", "30m: 20 Mixed Reasoning & Numeracy Questions"],
+        topicsTe: ["90ని: తుది రివిజన్: చరిత్ర కాలక్రమాలు & ఇండియన్ సొసైటీ సంక్షేమ ఆర్టికల్స్", "60ని: తుది రివిజన్: హిందూ తత్వశాస్త్రం, భక్తి కవులు & లలిత కళలు", "30ని: 20 మిక్స్‌డ్ రీజనింగ్ & న్యూమరసీ ప్రశ్నలు"],
+        remarks: "Final Week" },
+      { day: 72, date: "2027-02-10", displayDate: "Feb 10, 2027", duration: "3.0 Hours", phase: "phase3",
+        subjects: "Geography & Polity Final Pass; EO Paper-II Final Pass; Mental Ability",
+        subjectsTe: "జాగ్రఫీ & పాలిటీ తుది రివిజన్; EO పేపర్-II రివిజన్; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Final Pass: India/AP Geography Maps & Constitutional Provisions", "60m: Final Pass: AP Endowments Act 30/1987 Key Sections", "30m: 20 Mixed Data Analysis & Series Questions"],
+        topicsTe: ["90ని: తుది రివిజన్: భారత్/AP జాగ్రఫీ మ్యాప్స్ & రాజ్యాంగ నిబంధనలు", "60ని: తుది రివిజన్: AP దేవాదాయ చట్టం 30/1987 ముఖ్య సెక్షన్లు", "30ని: 20 మిక్స్‌డ్ డేటా విశ్లేషణ & సిరీస్ ప్రశ్నలు"],
+        remarks: "Final Week" },
+      { day: 73, date: "2027-02-11", displayDate: "Feb 11, 2027", duration: "3.0 Hours", phase: "phase3",
+        subjects: "Current Affairs Final Pass; EO Paper-II Final Pass; Mental Ability",
+        subjectsTe: "కరెంట్ అఫైర్స్ తుది రివిజన్; EO పేపర్-II రివిజన్; మెంటల్ ఎబిలిటీ",
+        topics: ["90m: Master Revision: Oct 2026 – Feb 2027 AP & National Current Affairs", "60m: Final Pass: Ramayanam, Mahabharatham & Agamas", "30m: Review Mistake Notebook & High-Frequency Traps"],
+        topicsTe: ["90ని: మాస్టర్ రివిజన్: అక్టోబర్ 2026 – ఫిబ్రవరి 2027 AP & జాతీయ కరెంట్ అఫైర్స్", "60ని: తుది రివిజన్: రామాయణం, మహాభారతం & ఆగమాలు", "30ని: తప్పుల నోట్‌బుక్ సమీక్ష"],
+        remarks: "Final Week" },
+      { day: 74, date: "2027-02-12", displayDate: "Feb 12, 2027", duration: "3.0 Hours", phase: "phase3",
+        subjects: "All-Subject Rapid Recall; EO Paper-II Synthesis; Current Affairs",
+        subjectsTe: "అన్ని సబ్జెక్టుల రాపిడ్ రీకాల్; EO పేపర్-II సమీక్ష; కరెంట్ అఫైర్స్",
+        topics: ["90m: Rapid Recall of Flagged Short Notes across All GS Subjects", "60m: Rapid Recall of EO Paper-II Summary Sheets", "30m: Final Revision of AP Schemes, Budget & Indexes"],
+        topicsTe: ["90ని: అన్ని GS సబ్జెక్టుల ముఖ్య షార్ట్ నోట్స్ రాపిడ్ రీకాల్", "60ని: EO పేపర్-II సారాంశ షీట్ల రాపిడ్ రీకాల్", "30ని: AP పథకాలు, బడ్జెట్ & సూచీల తుది రివిజన్"],
+        remarks: "Penultimate Day" },
+      { day: 75, date: "2027-02-13", displayDate: "Feb 13, 2027", duration: "3.0 Hours", phase: "phase3",
+        subjects: "Grand Final Consolidation; EO Readiness Check; Aptitude Formula Recap",
+        subjectsTe: "తుది సమీక్ష; EO సంసిద్ధత తనిఖీ; ఆప్టిట్యూడ్ ఫార్ములా పునశ్చరణ",
+        topics: ["90m: Grand Final Consolidation & Self-Assessment Review", "60m: EO Paper-II Complete Readiness Checklist", "30m: Light Formula & Fact Sheet Recap + Schedule Completion"],
+        topicsTe: ["90ని: గ్రాండ్ ఫైనల్ కన్సాలిడేషన్ & స్వీయ-మూల్యాంకన సమీక్ష", "60ని: EO పేపర్-II పూర్తి సంసిద్ధత చెక్‌లిస్ట్", "30ని: ఫార్ములా షీట్ పునశ్చరణ + 75 రోజుల షెడ్యూల్ పూర్తి!"],
+        remarks: "75-Day Schedule Complete!" }
+    ];
+
+    // =========================================================================
+    // 3. CURATED RECOMMENDED BOOKLIST (ENGLISH + TELUGU)
+    // =========================================================================
+    const BOOKS_DATA = [
+      {
+        category: "Indian History & Culture (Overlap)",
+        categoryTe: "భారత చరిత్ర & సంస్కృతి (ఓవర్‌ల్యాప్)",
+        tag: "Group 2 Prelims/Mains + EO-I",
+        books: [
+          "NCERT Class XI & XII (Old/New) — Ancient, Medieval & Modern India",
+          "Spectrum's A Brief History of Modern India — Rajiv Ahir",
+          "Indian Art & Culture — Nitin Singhania (Selected chapters: Architecture, Bhakti/Sufi, Dances)",
+          "History of Modern Andhra Pradesh — P. Raghunadha Rao / తెలుగు అకాడమీ ఆంధ్రప్రదేశ్ చరిత్ర"
+        ]
+      },
+      {
+        category: "Geography of India & Andhra Pradesh (Overlap)",
+        categoryTe: "భారత & ఆంధ్రప్రదేశ్ జాగ్రఫీ (ఓవర్‌ల్యాప్)",
+        tag: "Group 2 Prelims + EO-I",
+        books: [
+          "NCERT Class XI & XII — Fundamentals of Physical Geography & India: Physical Environment",
+          "Geography of India — Majid Husain (Selected reference)",
+          "Andhra Pradesh Geography — Telugu Akademi / ప్రసన్న కుమార్ (నదులు, నేలలు, ప్రాజెక్టులు, జిల్లాలు)",
+          "Oxford Student Atlas for India (Mandatory daily map reference)"
+        ]
+      },
+      {
+        category: "Indian Society & Welfare Mechanisms (Overlap)",
+        categoryTe: "భారతీయ సమాజం & సంక్షేమ యంత్రాంగం",
+        tag: "Group 2 Prelims (30M) + EO-I",
+        books: [
+          "Indian Society — NCERT Class XII (Indian Society & Social Change and Development in India)",
+          "Social Problems in India — Ram Ahuja / తెలుగు అకాడమీ భారతీయ సమాజం",
+          "AP Socio-Economic Survey & State Welfare Schemes Compendium"
+        ]
+      },
+      {
+        category: "EO Paper-II: Epics, Puranas, Agamas & Philosophies",
+        categoryTe: "EO పేపర్-II: ఇతిహాసాలు, పురాణాలు, ఆగమాలు & తత్వశాస్త్రాలు",
+        tag: "EO Paper-II (150 Marks)",
+        books: [
+          "TTD Publications (తిరుమల తిరుపతి దేవస్థానం): హిందూ ధర్మ పరిచయం, రామాయణం, మహాభారతం & భాగవత సారాంశాలు",
+          "Bharatiya Samskruti / భారతీయ సంస్కృతి — తెలుగు అకాడమీ / డా. సముద్రాల లక్ష్మణయ్య",
+          "Outlines of Indian Philosophy — M. Hiriyanna (అద్వైత, విశిష్టాద్వైత, ద్వైత, షడ్దర్శనాలు)",
+          "Temple Agamas & Worship Traditions — TTD ఆగమ ప్రచార సిరీస్ (వైఖానస, పాంచరాత్ర, శైవ ఆగమాలు)"
+        ]
+      },
+      {
+        category: "EO Paper-II: AP Endowments Act 30/1987 & Hindu Law",
+        categoryTe: "EO పేపర్-II: AP దేవాదాయ చట్టం 30/1987 & హిందూ చట్టం",
+        tag: "EO Paper-II High-Scoring Core",
+        books: [
+          "The A.P. Charitable and Hindu Religious Institutions and Endowments Act, 1987 (Act 30 of 1987) — Bare Act (ముఖ్యంగా సెక్షన్లు 29, 57, 75–86)",
+          "A.P. Rights in Land and Pattadar Pass Books Act (ROR Act) — Bare Act Summary",
+          "Modern Hindu Law — Paras Diwan (ఉమ్మడి కుటుంబం, దత్తత & హిందూ వారసత్వ చట్టం 1956)"
+        ]
+      },
+      {
+        category: "Mental Ability, Data Analysis & Current Affairs",
+        categoryTe: "మెంటల్ ఎబిలిటీ, డేటా విశ్లేషణ & కరెంట్ అఫైర్స్",
+        tag: "Group 2 Prelims (60M) + EO-I",
+        books: [
+          "A Modern Approach to Verbal & Non-Verbal Reasoning — R.S. Aggarwal",
+          "Quantitative Aptitude — R.S. Aggarwal (శాతాలు, నిష్పత్తులు, సగటు, వడ్డీ, కాలం & పని, DI)",
+          "Current Affairs: ఈనాడు / సాక్షి ఎడిటోరియల్ నోట్స్ + యోజన / AP ప్రభుత్వ I&PR మాసపత్రిక"
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. INTERACTIVE MOCK TEST SUITE (6 SCHEDULE-ALIGNED TESTS)
+    // =========================================================================
+    const MOCK_TESTS = [
+      {
+        id: "mock1",
+        title: "Mock 1: History & Hindu Epics Foundation",
+        titleTe: "మాక్ 1: చరిత్ర & హిందూ ఇతిహాసాల పునాది",
+        subtitle: "Covers Days 1–13: Ancient/Medieval/Modern History + Ramayanam & Mahabharatham",
+        subtitleTe: "రోజులు 1–13: ప్రాచీన/మధ్యయుగ/ఆధునిక చరిత్ర + రామాయణం & మహాభారతం",
+        durationMins: 20,
+        questions: [
+          { tag: "Ancient History", q: "Which Indus Valley site is uniquely known for having a stone-built dockyard connected to the Gulf of Cambay?", options: ["Kalibangan", "Lothal", "Dholavira", "Banawali"], ans: 1, exp: "Lothal in Gujarat possessed a tidal dockyard built of baked bricks, facilitating maritime trade." },
+          { tag: "Ramayanam", q: "In Valmiki Ramayanam, in which Kanda does Hanuman leap across the ocean to Lanka and meet Sita in Ashoka Vatika?", options: ["Kishkindha Kanda", "Sundara Kanda", "Aranya Kanda", "Yuddha Kanda"], ans: 1, exp: "Sundara Kanda (the fifth book) narrates Hanuman's journey to Lanka, meeting Sita, and burning Lanka." },
+          { tag: "Ancient History", q: "Ashoka's Major Rock Edict XIII is historically significant because it mentions:", options: ["Prohibition of animal sacrifice", "The Kalinga War and his remorse", "Appointment of Dhamma Mahamattas", "Donation of Barabar caves"], ans: 1, exp: "Major Rock Edict XIII vividly describes the horrors of the Kalinga War (261 BCE) and Ashoka's shift to Dhammavijaya." },
+          { tag: "Mahabharatham", q: "The Bhagavad Gita forms a part of which Parva of the Mahabharatham?", options: ["Udyoga Parva", "Bhishma Parva", "Drona Parva", "Shanti Parva"], ans: 1, exp: "The Bhagavad Gita (Chapters 23–40) is embedded within the Bhishma Parva right before the Kurukshetra war begins." },
+          { tag: "Medieval History", q: "The famous 'Kudavolai' system of village self-government and local elections is associated with which dynasty?", options: ["Pallavas", "Imperial Cholas", "Kakatiyas", "Vijayanagara"], ans: 1, exp: "The Uttaramerur inscriptions of Parantaka I detail the Chola Kudavolai (pot-ticket) electoral system for village committees." },
+          { tag: "Modern History", q: "Who founded the 'Hitakarini Samaj' in Rajahmundry and pioneered widow remarriage in Andhra?", options: ["Gurajada Apparao", "Kandukuri Veeresalingam Pantulu", "Raghupati Venkataratnam Naidu", "Komarraju Lakshmana Rao"], ans: 1, exp: "Kandukuri Veeresalingam founded Hitakarini Samaj and conducted the first widow remarriage in Rajahmundry in 1881." },
+          { tag: "Ramayanam", q: "Which sage imparted the 'Bala' and 'Atibala' mantras to Rama and Lakshmana while escorting them to Siddhashrama?", options: ["Sage Vashistha", "Sage Vishwamitra", "Sage Agastya", "Sage Bharadwaja"], ans: 1, exp: "Sage Vishwamitra taught Bala and Atibala to Rama and Lakshmana to ward off hunger, thirst, and fatigue." },
+          { tag: "Modern History", q: "The 'Rampa Rebellion' of 1922–1924 against the Madras Forest Act was led by:", options: ["Alluri Sitarama Raju", "Duggirala Gopalakrishnaiah", "Tanguturi Prakasam", "Konda Venkatappayya"], ans: 0, exp: "Alluri Sitarama Raju led the tribal uprising in the Rampa/Manyam agency area between 1922 and 1924." },
+          { tag: "Mahabharatham", q: "In the Mahabharatham, who served as the royal preceptor (Kula Guru) of the Kurus before Dronacharya was appointed?", options: ["Kripacharya", "Parashurama", "Vyasa", "Vidura"], ans: 0, exp: "Kripacharya was the first royal teacher of the Kuru princes before Bhishma appointed Dronacharya for advanced martial training." },
+          { tag: "Ancient History", q: "The Fourth Buddhist Council, which led to the formal division into Hinayana and Mahayana, was held under the patronage of:", options: ["Ashoka", "Kalashoka", "Kanishka", "Harshavardhana"], ans: 2, exp: "Kanishka convened the Fourth Buddhist Council at Kundalavana in Kashmir, presided over by Vasumitra." }
+        ]
+      },
+      {
+        id: "mock2",
+        title: "Mock 2: India & AP Geography + Vedic/Puranic Culture",
+        titleTe: "మాక్ 2: భారత్ & AP జాగ్రఫీ + వేద/పురాణ సంస్కృతి",
+        subtitle: "Covers Days 14–22: Physical/India/AP Geography + Bhagavatham, Puranas & Philosophies",
+        subtitleTe: "రోజులు 14–22: భౌతిక/భారత/AP జాగ్రఫీ + భాగవతం, పురాణాలు & తత్వశాస్త్రాలు",
+        durationMins: 20,
+        questions: [
+          { tag: "AP Geography", q: "Which river is known as the 'Dakshina Ganga' (Ganga of the South) and forms a fertile delta between East and West Godavari?", options: ["Krishna", "Godavari", "Penna", "Vamsadhara"], ans: 1, exp: "The Godavari originates at Trimbakeshwar (Maharashtra) and forms the Konaseema delta in Andhra Pradesh." },
+          { tag: "Vedic Culture", q: "Which Veda is primarily a collection of melodies and chants used by the Udgatri priests during Soma sacrifices?", options: ["Rigveda", "Yajurveda", "Samaveda", "Atharvaveda"], ans: 2, exp: "Samaveda sets Rigvedic hymns to musical meters and is considered the root of Indian classical music." },
+          { tag: "Indian Geography", q: "Black Cotton Soil (Regur) in India is formed primarily due to the weathering of:", options: ["Alluvial sediments", "Deccan Trap basaltic lava", "Crystalline granite", "Lateritic rocks"], ans: 1, exp: "Regur soils are derived from Cretaceous volcanic basalt of the Deccan Plateau and possess high moisture retention." },
+          { tag: "Hindu Philosophy", q: "The philosophical doctrine of 'Vishishtadvaita' (Qualified Non-Dualism) was propounded by:", options: ["Adi Shankaracharya", "Sri Ramanujacharya", "Sri Madhvacharya", "Vallabhacharya"], ans: 1, exp: "Sri Ramanujacharya systematized Vishishtadvaita, holding that Jiva and Jagat are real attributes (modes) of Brahman." },
+          { tag: "AP Geography", q: "The Papikondalu (Papi Hills) gorge is carved by which river in Andhra Pradesh?", options: ["Krishna", "Godavari", "Tungabhadra", "Nagavali"], ans: 1, exp: "The Godavari narrows dramatically as it cuts through the Eastern Ghats at Papikondalu." },
+          { tag: "Puranas", q: "How many Maha Puranas are recognized in traditional Hindu literature, traditionally attributed to Sage Veda Vyasa?", options: ["12", "18", "24", "108"], ans: 1, exp: "There are 18 Maha Puranas (categorized into Sattvika, Rajasika, and Tamasika) along with 18 Upapuranas." },
+          { tag: "Indian Geography", q: "Which pass connects Srinagar in the Kashmir Valley with Leh in Ladakh?", options: ["Nathu La", "Zoji La", "Shipki La", "Bomdi La"], ans: 1, exp: "Zoji La in the Great Himalayas connects Srinagar to Kargil and Leh." },
+          { tag: "Bhagavatham", q: "The 'Rasa Leela' and childhood pastimes of Lord Sri Krishna are narrated in which Skandam of Srimad Bhagavatham?", options: ["Seventh Skandam", "Eighth Skandam", "Tenth Skandam", "Twelfth Skandam"], ans: 2, exp: "The Tenth Skandam (Dashama Skandha) is the largest section of Bhagavatham and details Sri Krishna's avatars and leelas." },
+          { tag: "AP Geography", q: "Kolleru Lake, one of India's largest freshwater lakes, is situated in the inter-deltaic plain between:", options: ["Godavari and Penna", "Krishna and Godavari", "Krishna and Gundlakamma", "Vamsadhara and Nagavali"], ans: 1, exp: "Kolleru Lake is a Ramsar wetland located between the Krishna and Godavari deltas." },
+          { tag: "AP Geography", q: "Which port in Andhra Pradesh is the deepest landlocked natural port on the East Coast of India?", options: ["Krishnapatnam Port", "Kakinada Port", "Visakhapatnam Port", "Machilipatnam Port"], ans: 2, exp: "Visakhapatnam Port is protected by the Dolphin's Nose promontory, making it a natural landlocked harbor." }
+        ]
+      },
+      {
+        id: "mock3",
+        title: "Mock 3: Indian Society, Welfare & Temple Agamas",
+        titleTe: "మాక్ 3: భారతీయ సమాజం, సంక్షేమం & దేవాలయ ఆగమాలు",
+        subtitle: "Covers Days 23–30: Social Structure, Welfare Articles/Schemes + Bhakti & Agamas",
+        subtitleTe: "రోజులు 23–30: సామాజిక నిర్మాణం, సంక్షేమ ఆర్టికల్స్/పథకాలు + భక్తి & ఆగమాలు",
+        durationMins: 20,
+        questions: [
+          { tag: "Indian Society", q: "Which Article of the Indian Constitution abolishes 'Untouchability' and forbids its practice in any form?", options: ["Article 15", "Article 16", "Article 17", "Article 18"], ans: 2, exp: "Article 17 is an absolute Fundamental Right abolishing untouchability and making its enforcement a punishable offense." },
+          { tag: "Temple Agamas", q: "Worship at Tirumala Sri Venkateswara Temple is conducted strictly in accordance with which Agama tradition?", options: ["Pancharatra Agama", "Vaikhanasa Agama", "Shaiva Siddhanta Agama", "Veera Saiva Agama"], ans: 1, exp: "Tirumala temple follows the Vaikhanasa Agama tradition transmitted by Sage Vikhanasa and his four disciples." },
+          { tag: "Indian Society", q: "The National Commission for Scheduled Tribes (NCST) was created as a separate constitutional body by which Amendment?", options: ["65th Amendment", "89th Amendment", "93rd Amendment", "102nd Amendment"], ans: 1, exp: "The 89th Constitutional Amendment Act, 2003 bifurcated the combined NCSC & ST into Article 338 (NCSC) and Article 338-A (NCST)." },
+          { tag: "Bhakti Saints", q: "How many canonical Alvar saints (Vaishnava poet-saints of South India) are celebrated in the Nalayira Divya Prabandham?", options: ["12", "18", "63", "108"], ans: 0, exp: "The 12 Alvars composed the 4,000 Tamil verses compiled by Nathamuni as Nalayira Divya Prabandham." },
+          { tag: "Temple Agamas", q: "Which of the following is NOT one of the four traditional divisions (Padas) of an Agama text?", options: ["Jnana Pada", "Yoga Pada", "Kriya Pada", "Artha Pada"], ans: 3, exp: "Agamas are structured into four Padas: Jnana (knowledge), Yoga (meditation), Kriya (temple construction/rituals), and Charya (conduct)." },
+          { tag: "Bhakti Saints", q: "The 63 Shaiva poet-saints of Tamil Nadu whose hymns are compiled in the 'Tirumurai' are collectively known as:", options: ["Alvars", "Nayanars", "Siddhas", "Lingayats"], ans: 1, exp: "The 63 Nayanars (including Appar, Sambandar, Sundarar, and Manikkavacakar) spearheaded the Shaiva Bhakti movement." },
+          { tag: "Welfare Mechanisms", q: "The 'POCSO Act, 2012' defines a 'child' as any person below the age of:", options: ["14 years", "16 years", "18 years", "21 years"], ans: 2, exp: "Under the Protection of Children from Sexual Offences Act, 2012, anyone under 18 years is defined as a child." },
+          { tag: "Fine Arts", q: "'Kuchipudi', the classical dance-drama form of Andhra Pradesh, was systematized in its modern theatrical form by:", options: ["Siddhendra Yogi", "Bharata Muni", "Jayapa Senani", "Annamacharya"], ans: 0, exp: "Siddhendra Yogi composed 'Bhamakalapam' and trained Brahmin boys of Kuchipudi village in this classical tradition." },
+          { tag: "Welfare Mechanisms", q: "The 'Rights of Persons with Disabilities (RPwD) Act, 2016' expanded the number of recognized benchmark disabilities from 7 to:", options: ["14", "18", "21", "25"], ans: 2, exp: "The RPwD Act 2016 increased recognized disabilities from 7 to 21 and raised reservation in government jobs to 4%." },
+          { tag: "Indian Society", q: "The 'Panchayats (Extension to Scheduled Areas) Act (PESA)' was enacted in which year to empower Gram Sabhas in Fifth Schedule areas?", options: ["1992", "1996", "2002", "2006"], ans: 1, exp: "PESA 1996 extended Part IX provisions to Fifth Schedule tribal areas, vesting control over minor forest produce and land alienation in Gram Sabhas." }
+        ]
+      },
+      {
+        id: "mock4",
+        title: "Mock 4: Polity, Economy, S&T + Endowments Act 30/1987",
+        titleTe: "మాక్ 4: పాలిటీ, ఎకానమీ, S&T + దేవాదాయ చట్టం 30/1987",
+        subtitle: "Covers Days 31–45: Constitution, AP Economy, S&T + Act 30/1987 Secs 29, 57, 75–86 & Hindu Law",
+        subtitleTe: "రోజులు 31–45: రాజ్యాంగం, AP ఎకానమీ + చట్టం 30/1987 సెక్షన్లు 29, 57, 75–86 & హిందూ చట్టం",
+        durationMins: 20,
+        questions: [
+          { tag: "Endowments Act", q: "Under the A.P. Charitable and Hindu Religious Institutions and Endowments Act, 1987, which Section deals with the appointment, duties, and powers of an Executive Officer (EO)?", options: ["Section 15", "Section 29", "Section 43", "Section 57"], ans: 1, exp: "Section 29 of Act 30/1987 governs the appointment, powers, and duties of Executive Officers for religious/charitable institutions." },
+          { tag: "Endowments Act", q: "Section 57 of the A.P. Endowments Act 30/1987 specifically regulates:", options: ["Registration of institutions", "Budget and allocation/utilization of surplus temple funds", "Removal of encroachments", "Appointment of Archakas"], ans: 1, exp: "Section 57 lays down rules for preparation of the annual budget and permissible heads of expenditure/fund allocation." },
+          { tag: "Hindu Family Law", q: "Following the Hindu Succession (Amendment) Act, 2005, a daughter in a Hindu Mitakshara joint family:", options: ["Gets a share only if unmarried", "Becomes a coparcener by birth in her own right in the same manner as a son", "Can claim only self-acquired property of father", "Has no right to demand partition"], ans: 1, exp: "The 2005 amendment to Section 6 of the Hindu Succession Act, 1956 made daughters coparceners by birth with equal rights and liabilities." },
+          { tag: "Endowments Act", q: "Under Sections 83 to 86 of the A.P. Endowments Act 30/1987, who is empowered to pass orders for eviction of encroachers on endowment lands?", options: ["Tahsildar", "Endowments Tribunal (upon application by EO/Assistant Commissioner)", "District Collector directly", "Village Revenue Officer"], ans: 1, exp: "Under Section 83 (as amended), the Assistant Commissioner/EO files an application before the Endowments Tribunal for eviction of encroachers." },
+          { tag: "Endowments Act", q: "Section 75 of the A.P. Endowments Act 30/1987 declares that any lease, sale, mortgage, or gift of immovable property belonging to a religious institution without prior sanction of the Commissioner/Government is:", options: ["Voidable at trustee's option", "Null and void ab initio", "Valid for 5 years", "Subject to stamp duty penalty only"], ans: 1, exp: "Section 75 renders any unauthorized alienation of endowment land null and void to protect temple assets." },
+          { tag: "Hindu Family Law", q: "Under the Hindu Adoptions and Maintenance Act, 1956, if a male Hindu adopts a female child, the adoptive father must be at least how many years older than the adopted girl?", options: ["15 years", "18 years", "21 years", "25 years"], ans: 2, exp: "Section 11(iii) mandates an age gap of at least 21 years when a male adopts a female child (and vice versa)." },
+          { tag: "AP Bifurcation", q: "Under the Andhra Pradesh Reorganisation Act, 2014, which Schedule lists the division of State-level public sector corporations and institutions between AP and Telangana?", options: ["Seventh Schedule", "Eighth Schedule", "Ninth Schedule", "Tenth Schedule"], ans: 2, exp: "The Ninth Schedule of the AP Reorganisation Act, 2014 lists 89 government companies/corporations for division." },
+          { tag: "Science & Tech", q: "ISRO's 'Aditya-L1' mission studies the Sun from a halo orbit around Lagrange Point 1, located approximately how far from Earth?", options: ["384,400 km", "1.5 million km", "15 million km", "150 million km"], ans: 1, exp: "Sun-Earth L1 lies about 1.5 million km (15 lakh km) from Earth, offering an uninterrupted view of the Sun." },
+          { tag: "Endowments Act", q: "Under the A.P. Rights in Land and Pattadar Pass Books (ROR) Act, an 'Adangal / Pahani' is primarily a:", options: ["Temple festival calendar", "Village revenue account recording crop cultivation, possession, and land classification", "Court decree register", "Municipal tax receipt"], ans: 1, exp: "Adangal/Pahani is the primary village revenue record showing survey number, extent, classification, enjoyer, and crops grown." },
+          { tag: "Indian Polity", q: "Which Article empowers the Governor of a State to promulgate Ordinances when the State Legislature is not in session?", options: ["Article 123", "Article 213", "Article 226", "Article 356"], ans: 1, exp: "Article 213 grants ordinance-making power to the Governor (parallel to Article 123 for the President)." }
+        ]
+      },
+      {
+        id: "mock5",
+        title: "Mock 5: Mental Ability, Reasoning & Data Analysis",
+        titleTe: "మాక్ 5: మెంటల్ ఎబిలిటీ, రీజనింగ్ & డేటా విశ్లేషణ",
+        subtitle: "Group 2 Prelims (30M) & EO Paper-I Speed Test: Series, Arithmetic, Logic & DI",
+        subtitleTe: "గ్రూప్-2 ప్రిలిమ్స్ (30 మార్కులు) & EO పేపర్-I స్పీడ్ టెస్ట్",
+        durationMins: 20,
+        questions: [
+          { tag: "Number Series", q: "Find the missing term in the series: 3, 8, 18, 38, 78, ?", options: ["148", "156", "158", "162"], ans: 2, exp: "Pattern is ×2 + 2: 3×2+2=8, 8×2+2=18, 18×2+2=38, 38×2+2=78, 78×2+2=158." },
+          { tag: "Coding-Decoding", q: "If TEMPLE is coded as VGOQNG, how is AGAMA coded in the same language?", options: ["CICOC", "BHBMB", "CICOD", "DJEPE"], ans: 0, exp: "Each letter shifts +2 forward: A(+2)=C, G(+2)=I, A(+2)=C, M(+2)=O, A(+2)=C -> CICOC." },
+          { tag: "Percentages", q: "If the price of rice increases by 25%, by what percentage must a family reduce its consumption so that expenditure remains unchanged?", options: ["15%", "20%", "25%", "30%"], ans: 1, exp: "Reduction % = [25 / (100 + 25)] × 100 = (25/125) × 100 = 20%." },
+          { tag: "Blood Relations", q: "Pointing to a photograph, Ravi said, 'She is the daughter of the only son of my grandfather.' How is the girl in the photograph related to Ravi?", options: ["Mother", "Aunt", "Sister", "Cousin"], ans: 2, exp: "Only son of Ravi's grandfather is Ravi's father; his daughter is Ravi's sister." },
+          { tag: "Averages", q: "The average of 11 observations is 50. If the average of the first 6 is 48 and that of the last 6 is 53, find the 6th observation.", options: ["52", "54", "56", "58"], ans: 2, exp: "6th observation = (6×48 + 6×53) - (11×50) = (288 + 318) - 550 = 606 - 550 = 56." },
+          { tag: "Time & Work", q: "A can complete a piece of work in 12 days and B can complete it in 18 days. If they work together, in how many days will the work be finished?", options: ["6.5 days", "7.2 days", "7.5 days", "8.0 days"], ans: 1, exp: "Combined 1-day work = 1/12 + 1/18 = 5/36. Total days = 36/5 = 7.2 days." },
+          { tag: "Ratio & Proportion", q: "Two numbers are in the ratio 3 : 5. If 9 is subtracted from each, the new numbers are in the ratio 12 : 23. Find the smaller number.", options: ["27", "33", "45", "55"], ans: 1, exp: "(3x - 9)/(5x - 9) = 12/23 => 69x - 207 = 60x - 108 => 9x = 99 => x = 11. Smaller number = 3×11 = 33." },
+          { tag: "Simple & Compound Interest", q: "What is the difference between Compound Interest and Simple Interest on Rs. 10,000 at 10% per annum for 2 years?", options: ["Rs. 50", "Rs. 100", "Rs. 150", "Rs. 200"], ans: 1, exp: "For 2 years, CI - SI = P × (R/100)² = 10000 × (10/100)² = 10000 × 0.01 = Rs. 100." },
+          { tag: "Time & Distance", q: "A train 150 meters long passes a telegraph pole in 12 seconds. What is the speed of the train in km/hr?", options: ["40 km/hr", "45 km/hr", "50 km/hr", "54 km/hr"], ans: 1, exp: "Speed = (150/12) m/s = 12.5 m/s. In km/hr = 12.5 × (18/5) = 45 km/hr." },
+          { tag: "Data Analysis", q: "In a pie chart representing temple expenditure, if Administration accounts for 18% of total spending, what is its central angle?", options: ["54.0°", "64.8°", "72.0°", "60.4°"], ans: 1, exp: "Central angle = 18% of 360° = 0.18 × 360° = 64.8°." }
+        ]
+      },
+      {
+        id: "mock6",
+        title: "Mock 6: Grand Integrated Overlap Mock (15 Qs)",
+        titleTe: "మాక్ 6: గ్రాండ్ ఇంటిగ్రేటెడ్ ఓవర్‌ల్యాప్ మాక్ టెస్ట్",
+        subtitle: "Complete Simulation: Group 2 Screening + EO Paper-I & Paper-II High-Yield Mix",
+        subtitleTe: "గ్రూప్-2 స్క్రీనింగ్ + EO పేపర్-I & పేపర్-II సమగ్ర పరీక్ష",
+        durationMins: 20,
+        questions: [
+          { tag: "Ancient History", q: "Which Satavahana ruler is hailed as 'Trisamudra-toya-pitavahana' (one whose horses drank the waters of three oceans) in the Nasik Prasasti?", options: ["Simuka", "Gautamiputra Satakarni", "Vasishthiputra Pulumavi", "Yajna Sri Satakarni"], ans: 1, exp: "Gautami Balasri's Nasik inscription glorifies Gautamiputra Satakarni with this title." },
+          { tag: "Endowments Act", q: "Under the A.P. Endowments Act 30/1987, an institution whose annual income exceeds Rs. 25 lakhs (or notified category) is administered by an Executive Officer appointed under:", options: ["Section 12", "Section 29", "Section 38", "Section 65"], ans: 1, exp: "Section 29 governs the appointment and service conditions of Executive Officers across graded institutions." },
+          { tag: "AP Geography", q: "Arrange the following rivers of Andhra Pradesh from North to South: 1. Penna 2. Vamsadhara 3. Krishna 4. Godavari", options: ["2 - 4 - 3 - 1", "4 - 2 - 3 - 1", "2 - 3 - 4 - 1", "4 - 3 - 2 - 1"], ans: 0, exp: "From North to South: Vamsadhara (Srikakulam) -> Godavari -> Krishna -> Penna (Nellore)." },
+          { tag: "Ramayanam", q: "Which bird fought valiantly against Ravana to rescue Sita while she was being abducted to Lanka?", options: ["Sampati", "Jatayu", "Garuda", "Kakabhushundi"], ans: 1, exp: "Jatayu attacked Ravana's aerial chariot in Dandakaranya and later informed Rama before attaining moksha." },
+          { tag: "Indian Society", q: "The 'Verma Committee (2013)' was constituted by the Government of India to recommend amendments to criminal laws regarding:", options: ["Cybercrime", "Offenses against Women (following the Dec 2012 Delhi case)", "Juvenile delinquency", "Economic offenses"], ans: 1, exp: "Justice J.S. Verma Committee recommended sweeping reforms leading to the Criminal Law (Amendment) Act, 2013." },
+          { tag: "Mental Ability", q: "A shopkeeper marks an article 40% above cost price and allows a discount of 20%. Find his net profit percentage.", options: ["10%", "12%", "15%", "20%"], ans: 1, exp: "Net % = +40 - 20 + (40 × -20)/100 = 20 - 8 = +12% profit." },
+          { tag: "Hindu Philosophy", q: "The famous statement 'Tat Tvam Asi' (That Thou Art) is one of the four Mahavakyas and belongs to which Upanishad?", options: ["Chandogya Upanishad", "Mandukya Upanishad", "Aitareya Upanishad", "Taittiriya Upanishad"], ans: 0, exp: "'Tat Tvam Asi' is from the Chandogya Upanishad (Samaveda), taught by Uddalaka Aruni to Shvetaketu." },
+          { tag: "Modern History", q: "Who led the Salt Satyagraha in Nellore district in 1930 and hoisted the national flag at Mypadu?", options: ["Bezawada Gopala Reddy", "Oruganti Venkata Subbaiah", "T. Prakasam", "K. Nageswara Rao"], ans: 0, exp: "Bezawada Gopala Reddy and Oruganti Venkata Subbaiah led the Salt Satyagraha at Mypadu beach in Nellore." },
+          { tag: "Indian Polity", q: "Which Constitutional Amendment lowered the voting age from 21 years to 18 years for Lok Sabha and State Assembly elections?", options: ["42nd Amendment", "44th Amendment", "61st Amendment", "73rd Amendment"], ans: 2, exp: "The 61st Constitutional Amendment Act, 1988 amended Article 326 to lower the voting age to 18." },
+          { tag: "Temple Agamas", q: "The consecration ceremony of a temple idol (Prana Pratishtha) and periodic renovation ritual every 12 years is known as:", options: ["Brahmotsavam", "Maha Samprokshanam / Kumbhabhishekam", "Vasantotsavam", "Pavitrotsavam"], ans: 1, exp: "Maha Samprokshanam (Kumbhabhishekam) re-energizes the sanctum sanctorum according to Agamic injunctions." },
+          { tag: "AP Economy", q: "Which corridor project passes through Visakhapatnam, Kakinada, Amaravati, and Tirupati to boost industrial manufacturing in AP?", options: ["Delhi-Mumbai Industrial Corridor", "Visakhapatnam-Chennai Industrial Corridor (VCIC)", "Amritsar-Kolkata Industrial Corridor", "Bengaluru-Mumbai Economic Corridor"], ans: 1, exp: "VCIC is India's first coastal economic corridor, spanning key nodes across Andhra Pradesh." },
+          { tag: "Endowments Act", q: "Which section of Act 30/1987 empowers the Endowments Tribunal to adjudicate disputes regarding whether an institution is a public religious institution or whether property belongs to an endowment?", options: ["Section 29", "Section 45", "Section 87", "Section 102"], ans: 2, exp: "Section 87 vests the Endowments Tribunal with jurisdiction to decide disputes over institutional character and property title." },
+          { tag: "Bhagavatham", q: "The famous 'Gajendra Moksham' episode, illustrating surrender (Prapatti) to Lord Vishnu, is found in which Skandam of Bhagavatham?", options: ["Fourth Skandam", "Sixth Skandam", "Eighth Skandam", "Eleventh Skandam"], ans: 2, exp: "Gajendra Moksham (along with Samudra Manthan and Vamana Avatar) is narrated in the Eighth Skandam." },
+          { tag: "AP Geography", q: "The 'Srisailam Dam' and 'Nagarjuna Sagar Dam' are built across which river?", options: ["Godavari", "Krishna", "Tungabhadra", "Penna"], ans: 1, exp: "Both Srisailam and Nagarjuna Sagar are major hydroelectric and irrigation dams across the Krishna River." },
+          { tag: "Environment", q: "Which coastal ecosystem in Andhra Pradesh (such as Coringa near Kakinada) acts as a natural bio-shield against storm surges and cyclones?", options: ["Alpine Meadows", "Mangrove Forests", "Thorn Scrub", "Shola Forests"], ans: 1, exp: "Coringa Wildlife Sanctuary houses India's second-largest stretch of mangrove forests, buffering coastal cyclones." }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 5. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = "rupa_appsc_prep_state_v2";
+    let appState = {
+      userName: "Rupa",
+      completedDays: [],
+      notes: {},
+      mockScores: {},
+      selectedDay: 1,
+      theme: "dark",
+      lang: "en",
+      tipIndex: 0
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          appState = { ...appState, ...JSON.parse(saved) };
+        } else {
+          const todayStr = new Date().toISOString().slice(0, 10);
+          const match = SCHEDULE_DATA.find(d => d.date === todayStr);
+          if (match) appState.selectedDay = match.day;
+        }
+      } catch (e) {
+        console.error("State load failed", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error("State save failed", e);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    // =========================================================================
+    // 6. BILINGUAL SWITCHING (ENGLISH <-> TELUGU)
+    // =========================================================================
+    function toggleLanguage() {
+      appState.lang = appState.lang === "en" ? "te" : "en";
+      saveState();
+      applyLanguage();
+      renderAllProgress();
+      renderBooks();
+      if (!document.getElementById("mock-hub").classList.contains("hidden")) {
+        renderMockHub();
+      }
+      showToast(appState.lang === "te" ? "భాష తెలుగులోకి మార్చబడింది" : "Language switched to English");
+    }
+
+    function applyLanguage() {
+      const t = I18N[appState.lang];
+      document.documentElement.lang = appState.lang;
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt("hdr-title", t.hdrTitle);
+      setTxt("hdr-subtitle", t.hdrSubtitle);
+      setTxt("lang-toggle-btn", t.langToggle);
+      setTxt("btn-save-lbl", t.saveApp);
+      setTxt("btn-hud-lbl", t.hudBtn);
+      setTxt("dnav-today", t.navToday);
+      setTxt("dnav-plan", t.navPlan);
+      setTxt("dnav-mocks", t.navMocks);
+      setTxt("dnav-books", t.navBooks);
+      setTxt("mnav-today", t.mnavToday);
+      setTxt("mnav-plan", t.mnavPlan);
+      setTxt("mnav-mocks", t.mnavMocks);
+      setTxt("mnav-books", t.mnavBooks);
+
+      setTxt("welcome-badge", t.welcomeBadge);
+      setTxt("lbl-speak-briefing", t.speakBriefing);
+      setTxt("lbl-voice-mic", t.voiceCommand);
+      setTxt("chip-progress", t.chipProgress);
+      setTxt("chip-today", t.chipToday);
+      setTxt("chip-strategy", t.chipStrategy);
+      setTxt("chip-timer", t.chipTimer);
+      setTxt("voice-transcript-text", t.voiceHint);
+
+      setTxt("strategy-card-title", t.strategyCardTitle);
+      setTxt("btn-next-tip", t.nextTip);
+      setTxt("strat-phase-heading", t.phaseStratHeading);
+      setTxt("strat-review-heading", t.reviewRuleHeading);
+
+      setTxt("lbl-kpi-progress", t.kpiProgress);
+      setTxt("lbl-kpi-days-sub", t.kpiDaysSub);
+      setTxt("lbl-kpi-hours", t.kpiHours);
+      setTxt("lbl-kpi-hours-sub", t.kpiHoursSub);
+      setTxt("lbl-kpi-streak", t.kpiStreak);
+      setTxt("lbl-kpi-streak-unit", t.kpiStreakUnit);
+      setTxt("lbl-kpi-streak-sub", t.kpiStreakSub);
+      setTxt("lbl-kpi-countdown", t.kpiCountdown);
+      setTxt("lbl-kpi-countdown-unit", t.kpiCountdownUnit);
+      setTxt("lbl-kpi-countdown-sub", t.kpiCountdownSub);
+
+      setTxt("lbl-subjects-covered", t.subjectsCovered);
+      setTxt("lbl-topics-breakdown", t.topicsBreakdown);
+      setTxt("lbl-target-remarks", t.targetRemarks);
+      setTxt("lbl-day-note", t.dayNoteLbl);
+      const noteInp = document.getElementById("day-note-input");
+      if (noteInp) noteInp.placeholder = t.dayNotePlaceholder;
+      setTxt("btn-save-note", t.saveBtn);
+
+      setTxt("lbl-timer-title", t.timerTitle);
+      setTxt("timer-start-btn", timerRunning ? t.pauseTimer : t.startTimer);
+      setTxt("timer-reset-btn", t.resetTimer);
+      setTxt("btn-open-hud-card", `🖥️ ${t.openHudCard}`);
+
+      const searchInp = document.getElementById("plan-search");
+      if (searchInp) searchInp.placeholder = t.searchPlaceholder;
+      setTxt("opt-all", t.optAll);
+      setTxt("opt-pending", t.optPending);
+      setTxt("opt-completed", t.optCompleted);
+      setTxt("opt-phase1", t.optPhase1);
+      setTxt("opt-phase2", t.optPhase2);
+      setTxt("opt-phase3", t.optPhase3);
+
+      setTxt("mock-hub-title", t.mockHubTitle);
+      setTxt("mock-hub-sub", t.mockHubSub);
+      setTxt("lbl-tests-attempted", t.testsAttempted);
+      setTxt("btn-submit-mock", t.submitTest);
+      setTxt("btn-clear-resp", t.clearResp);
+      setTxt("btn-prev-q", t.prevQ);
+      setTxt("lbl-q-palette", t.qPalette);
+      setTxt("lbl-pal-ans", t.palAns);
+      setTxt("lbl-pal-unans", t.palUnans);
+      setTxt("lbl-res-badge", t.resBadge);
+      setTxt("btn-back-mocks", t.backMocks);
+      setTxt("lbl-res-net", t.resNet);
+      setTxt("lbl-res-corr", t.resCorr);
+      setTxt("lbl-res-wrong", t.resWrong);
+      setTxt("lbl-res-skip", t.resSkip);
+      setTxt("lbl-res-acc", t.resAcc);
+
+      setTxt("lbl-hud-banner-tag", t.hudBannerTag);
+      setTxt("lbl-hud-banner-title", t.hudBannerTitle);
+      setTxt("lbl-hud-banner-sub", t.hudBannerSub);
+      setTxt("btn-launch-hud-books", t.launchHudBtn);
+      setTxt("lbl-books-heading", t.booksHeading);
+
+      setTxt("hud-top-title", t.hudTopTitle);
+      setTxt("hud-exit-btn", t.hudExitBtn);
+      setTxt("hud-timer-lbl", t.hudTimerLbl);
+      setTxt("hud-reset-btn", t.resetTimer);
+      setTxt("hud-lbl-done", t.hudDoneLbl);
+      setTxt("hud-lbl-days", t.hudDaysLbl);
+      setTxt("hud-lbl-prelims", t.hudPrelimsLbl);
+      setTxt("hud-footer-quote", t.hudFooterQuote);
+    }
+
+    // =========================================================================
+    // 7. RUPA'S DAILY GREETING & ADAPTIVE STRATEGY COACH
+    // =========================================================================
+    function getTimeGreeting() {
+      const hr = new Date().getHours();
+      if (appState.lang === "te") {
+        if (hr < 12) return "శుభోదయం రూప! (Good Morning, Rupa!)";
+        if (hr < 17) return "శుభ మధ్యాహ్నం రూప! (Good Afternoon, Rupa!)";
+        return "శుభ సాయంత్రం రూప! (Good Evening, Rupa!)";
+      } else {
+        if (hr < 12) return "Good Morning, Rupa! Ready to conquer today?";
+        if (hr < 17) return "Good Afternoon, Rupa! Keep your momentum strong.";
+        return "Good Evening, Rupa! Let's complete today's study block.";
+      }
+    }
+
+    function updateWelcomeAndStrategy() {
+      const t = I18N[appState.lang];
+      const doneCount = appState.completedDays.length;
+      const pct = Math.round((doneCount / 75) * 100);
+      const streak = computeStreak();
+      const currentItem = SCHEDULE_DATA.find(d => d.day === appState.selectedDay) || SCHEDULE_DATA[0];
+      const subj = appState.lang === "te" ? currentItem.subjectsTe : currentItem.subjects;
+
+      const now = new Date();
+      document.getElementById("welcome-date-pill").textContent = now.toLocaleDateString(
+        appState.lang === "te" ? "te-IN" : "en-US",
+        { weekday: "short", month: "short", day: "numeric", year: "numeric" }
+      );
+      document.getElementById("welcome-greeting").textContent = getTimeGreeting();
+
+      // Calculate expected day relative to Dec 1, 2026
+      const startDate = new Date("2026-12-01T00:00:00");
+      const elapsedDays = Math.max(1, Math.min(75, Math.floor((now - startDate) / (1000 * 60 * 60 * 24)) + 1));
+      const paceBadge = document.getElementById("strategy-pace-badge");
+
+      if (doneCount > elapsedDays) {
+        paceBadge.textContent = t.paceAhead;
+        paceBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-400";
+      } else if (doneCount >= elapsedDays - 1) {
+        paceBadge.textContent = t.paceOnTrack;
+        paceBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400";
+      } else {
+        paceBadge.textContent = t.paceBehind;
+        paceBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400";
+      }
+
+      if (appState.lang === "te") {
+        document.getElementById("welcome-progress-msg").textContent =
+          `మీరు ఇప్పటివరకు 75 రోజుల్లో ${doneCount} రోజులు (${pct}%) పూర్తి చేశారు (వరుసగా ${streak} రోజులు). ప్రస్తుతం మీరు Day ${currentItem.day} (${subj}) లో ఉన్నారు. రోజుకు 3 గంటల సాధనతో గ్రూప్-2 & EO విజయం మీ సొంతం!`;
+      } else {
+        document.getElementById("welcome-progress-msg").textContent =
+          `You have completed ${doneCount} of 75 days (${pct}%) with a ${streak}-day streak. Today's focus is Day ${currentItem.day}: ${subj}. Stay consistent with your 3-hour daily overlap routine!`;
+      }
+
+      // Update Strategy Card
+      const phaseKey = currentItem.phase || "phase1";
+      const tips = STRATEGY_BANK[phaseKey];
+      const tip = tips[appState.tipIndex % tips.length];
+      document.getElementById("strat-phase-body").textContent = appState.lang === "te" ? tip.tePhase : tip.enPhase;
+      document.getElementById("strat-review-body").textContent = appState.lang === "te" ? tip.teReview : tip.enReview;
+    }
+
+    function nextStrategyTip() {
+      appState.tipIndex = (appState.tipIndex + 1) % 2;
+      saveState();
+      updateWelcomeAndStrategy();
+    }
+
+    // =========================================================================
+    // 8. VOICE INTERACTION (SPEECH SYNTHESIS + SPEECH RECOGNITION)
+    // =========================================================================
+    function speakText(text, forceLang) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Voice output not supported in this browser.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      const targetLang = forceLang || (appState.lang === "te" ? "te-IN" : "en-IN");
+      utterance.lang = targetLang;
+      utterance.rate = 0.96;
+      utterance.pitch = 1.02;
+
+      const voices = window.speechSynthesis.getVoices();
+      const matchedVoice = voices.find(v => v.lang.toLowerCase().startsWith(targetLang.slice(0, 2).toLowerCase()));
+      if (matchedVoice) utterance.voice = matchedVoice;
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopSpeaking() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakDailyBriefing() {
+      const doneCount = appState.completedDays.length;
+      const pct = Math.round((doneCount / 75) * 100);
+      const item = SCHEDULE_DATA.find(d => d.day === appState.selectedDay) || SCHEDULE_DATA[0];
+      const tip = STRATEGY_BANK[item.phase][appState.tipIndex % 2];
+
+      if (appState.lang === "te") {
+        const msg = `నమస్కారం రూప! మీ APPSC గ్రూప్ 2 మరియు ఎండోమెంట్ ఆఫీసర్ ప్రిపరేషన్ రిమైండర్. మీరు 75 రోజుల్లో ${doneCount} రోజులు, అంటే ${pct} శాతం పూర్తి చేశారు. ఈరోజు డే ${item.day}: ${item.subjectsTe}. ముఖ్యాంశాలు: ${item.topicsTe.join(". ")}. ఈరోజు వ్యూహం: ${tip.teReview}`;
+        document.getElementById("voice-transcript-text").textContent = "🔊 రూప రోజువారీ ప్రోగ్రెస్ & స్ట్రాటజీ వినిపిస్తోంది...";
+        speakText(msg, "te-IN");
+      } else {
+        const msg = `Welcome back Rupa! Here is your APPSC Group 2 and Endowment Officer daily progress reminder. You have completed ${doneCount} out of 75 days, which is ${pct} percent of your target. Today is Day ${item.day}, covering ${item.subjects}. Your topics are: ${item.topics.join(". ")}. Today's review strategy: ${tip.enReview}`;
+        document.getElementById("voice-transcript-text").textContent = "🔊 Speaking Rupa's daily progress & strategy briefing...";
+        speakText(msg, "en-IN");
+      }
+    }
+
+    function speakSelectedDayPlan() {
+      const item = SCHEDULE_DATA.find(d => d.day === appState.selectedDay) || SCHEDULE_DATA[0];
+      if (appState.lang === "te") {
+        speakText(`డే ${item.day}, ${item.displayDate}. సబ్జెక్టులు: ${item.subjectsTe}. అంశాలు: ${item.topicsTe.join(". ")}`, "te-IN");
+      } else {
+        speakText(`Day ${item.day}, ${item.displayDate}. Subjects: ${item.subjects}. Topics: ${item.topics.join(". ")}`, "en-IN");
+      }
+    }
+
+    function speakCurrentStrategy() {
+      const item = SCHEDULE_DATA.find(d => d.day === appState.selectedDay) || SCHEDULE_DATA[0];
+      const tip = STRATEGY_BANK[item.phase][appState.tipIndex % 2];
+      if (appState.lang === "te") {
+        speakText(`రూప, మీ ప్రిపరేషన్ వ్యూహం: ${tip.tePhase}. రివిజన్ నియమం: ${tip.teReview}`, "te-IN");
+      } else {
+        speakText(`Rupa, here is your preparation strategy: ${tip.enPhase}. Active recall rule: ${tip.enReview}`, "en-IN");
+      }
+    }
+
+    function speakCurrentMockQuestion() {
+      if (!activeMock) return;
+      const qObj = activeMock.questions[currentQIdx];
+      const optsText = qObj.options.map((o, i) => `Option ${String.fromCharCode(65 + i)}: ${o}`).join(". ");
+      speakText(`Question ${currentQIdx + 1}. ${qObj.q}. ${optsText}`, "en-IN");
+    }
+
+    // Speech Recognition (Voice Commands)
+    let recognition = null;
+    let isListening = false;
+
+    function toggleVoiceRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast("Speech recognition unavailable on this browser—use the quick command chips!");
+        return;
+      }
+
+      if (isListening && recognition) {
+        recognition.stop();
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.lang = appState.lang === "te" ? "te-IN" : "en-IN";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      const micBtn = document.getElementById("btn-voice-mic");
+      const micLbl = document.getElementById("lbl-voice-mic");
+
+      recognition.onstart = () => {
+        isListening = true;
+        micBtn.classList.add("mic-listening", "bg-rose-600");
+        micBtn.classList.remove("bg-emerald-600");
+        micLbl.textContent = I18N[appState.lang].listening;
+        document.getElementById("voice-transcript-text").textContent = appState.lang === "te"
+          ? "🎙️ వింటున్నాను... ('ప్రోగ్రెస్', 'ఈరోజు ప్లాన్', 'వ్యూహం', 'టైమర్' అని చెప్పండి)"
+          : "🎙️ Listening... Try saying 'My progress', 'Today's plan', 'Strategy', 'Start timer', or 'Switch to Telugu'";
+      };
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript.trim();
+        document.getElementById("voice-transcript-text").textContent = `🗣️ Rupa: "${transcript}"`;
+        processSpokenCommand(transcript.toLowerCase());
+      };
+
+      recognition.onerror = () => {
+        document.getElementById("voice-transcript-text").textContent = "⚠️ Could not hear clearly. Tap a quick command chip or try again.";
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        micBtn.classList.remove("mic-listening", "bg-rose-600");
+        micBtn.classList.add("bg-emerald-600");
+        micLbl.textContent = I18N[appState.lang].voiceCommand;
+      };
+
+      recognition.start();
+    }
+
+    function processSpokenCommand(cmd) {
+      if (cmd.includes("telugu") || cmd.includes("తెలుగు")) {
+        if (appState.lang !== "te") toggleLanguage();
+        speakText("భాష తెలుగులోకి మార్చబడింది రూప.", "te-IN");
+      } else if (cmd.includes("english") || cmd.includes("ఇంగ్లీష్")) {
+        if (appState.lang !== "en") toggleLanguage();
+        speakText("Switched to English, Rupa.", "en-IN");
+      } else if (cmd.includes("progress") || cmd.includes("status") || cmd.includes("ప్రోగ్రెస్")) {
+        handleVoiceIntent("progress");
+      } else if (cmd.includes("today") || cmd.includes("plan") || cmd.includes("ఈరోజు") || cmd.includes("ప్లాన్")) {
+        handleVoiceIntent("today");
+      } else if (cmd.includes("strategy") || cmd.includes("review") || cmd.includes("tip") || cmd.includes("వ్యూహం")) {
+        handleVoiceIntent("strategy");
+      } else if (cmd.includes("start") || cmd.includes("timer") || cmd.includes("టైమర్")) {
+        handleVoiceIntent("timer");
+      } else if (cmd.includes("mock") || cmd.includes("test") || cmd.includes("పరీక్ష")) {
+        switchTab("mocks");
+        speakText(appState.lang === "te" ? "మాక్ టెస్టుల విభాగం తెరవబడింది రూప." : "Opening your mock tests suite, Rupa.");
+      } else if (cmd.includes("hud") || cmd.includes("screen")) {
+        openHUD();
+        speakText(appState.lang === "te" ? "లైవ్ స్క్రీన్ హడ్ ప్రారంభించబడింది." : "Launching Always-On Desk HUD, Rupa.");
+      } else if (cmd.includes("complete") || cmd.includes("done") || cmd.includes("పూర్తి")) {
+        toggleCurrentDayComplete();
+      } else {
+        speakDailyBriefing();
+      }
+    }
+
+    function handleVoiceIntent(intent) {
+      if (intent === "progress") {
+        speakDailyBriefing();
+      } else if (intent === "today") {
+        speakSelectedDayPlan();
+      } else if (intent === "strategy") {
+        nextStrategyTip();
+        speakCurrentStrategy();
+      } else if (intent === "timer") {
+        if (!timerRunning) toggleTimer();
+        speakText(appState.lang === "te" ? "స్టడీ టైమర్ ప్రారంభించబడింది రూప. ఆల్ ది బెస్ట్!" : "Study block timer started, Rupa. Stay focused!");
+      }
+    }
+
+    // =========================================================================
+    // 9. NAVIGATION & THEME
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById(`tab-${tabId}`).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const active = btn.dataset.nav === tabId;
+        if (active) {
+          btn.classList.add("bg-white", "dark:bg-slate-900", "text-amber-600", "dark:text-amber-400", "shadow-sm");
+          btn.classList.remove("text-slate-500", "dark:text-slate-400");
+        } else {
+          btn.classList.remove("bg-white", "dark:bg-slate-900", "text-amber-600", "dark:text-amber-400", "shadow-sm");
+          btn.classList.add("text-slate-500", "dark:text-slate-400");
+        }
+      });
+
+      if (tabId === "plan") renderPlanList();
+      if (tabId === "mocks") renderMockHub();
+    }
+
+    function applyTheme() {
+      const html = document.documentElement;
+      if (appState.theme === "dark") html.classList.add("dark");
+      else html.classList.remove("dark");
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveState();
+    }
+
+    // =========================================================================
+    // 10. TODAY & TRACKER RENDERING
+    // =========================================================================
+    function initDaySelector() {
+      const sel = document.getElementById("day-selector");
+      sel.innerHTML = SCHEDULE_DATA.map(d =>
+        `<option value="${d.day}">${appState.lang === "te" ? "రోజు" : "Day"} ${d.day} — ${d.displayDate} ${appState.completedDays.includes(d.day) ? "✓" : ""}</option>`
+      ).join("");
+      sel.value = appState.selectedDay;
+    }
+
+    function selectDay(dayNum) {
+      appState.selectedDay = Math.max(1, Math.min(75, dayNum));
+      saveState();
+      renderTodayView();
+      updateWelcomeAndStrategy();
+    }
+
+    function changeSelectedDay(delta) {
+      selectDay(appState.selectedDay + delta);
+    }
+
+    function toggleDayStatus(dayNum) {
+      const idx = appState.completedDays.indexOf(dayNum);
+      if (idx === -1) {
+        appState.completedDays.push(dayNum);
+        const msg = appState.lang === "te" ? `అభినందనలు రూప! రోజు ${dayNum} పూర్తయింది 🎯` : `Great job Rupa! Day ${dayNum} marked Completed 🎯`;
+        showToast(msg);
+      } else {
+        appState.completedDays.splice(idx, 1);
+        showToast(appState.lang === "te" ? `రోజు ${dayNum} పెండింగ్‌గా మార్చబడింది` : `Day ${dayNum} marked Pending`);
+      }
+      saveState();
+      renderAllProgress();
+    }
+
+    function toggleCurrentDayComplete() {
+      toggleDayStatus(appState.selectedDay);
+    }
+
+    function saveDayNote() {
+      const val = document.getElementById("day-note-input").value.trim();
+      appState.notes[appState.selectedDay] = val;
+      saveState();
+      showToast(appState.lang === "te" ? "నోట్స్ సేవ్ చేయబడ్డాయి" : "Rupa's revision note saved");
+    }
+
+    function computeStreak() {
+      if (!appState.completedDays.length) return 0;
+      const sorted = [...appState.completedDays].sort((a, b) => b - a);
+      let streak = 1;
+      for (let i = 0; i < sorted.length - 1; i++) {
+        if (sorted[i] - sorted[i + 1] === 1) streak++;
+        else break;
+      }
+      return streak;
+    }
+
+    function renderAllProgress() {
+      const doneCount = appState.completedDays.length;
+      const pct = Math.round((doneCount / 75) * 100);
+      let hours = 0;
+      appState.completedDays.forEach(d => { hours += (d === 1 ? 1.5 : 3.0); });
+
+      document.getElementById("kpi-pct").textContent = `${pct}%`;
+      document.getElementById("kpi-days").textContent = doneCount;
+      document.getElementById("kpi-bar").style.width = `${pct}%`;
+      document.getElementById("kpi-hours").textContent = hours.toFixed(1);
+      document.getElementById("kpi-streak").textContent = computeStreak();
+
+      const now = new Date();
+      const examDate = new Date("2027-02-21T09:00:00");
+      const diffDays = Math.max(0, Math.ceil((examDate - now) / (1000 * 60 * 60 * 24)));
+      document.getElementById("kpi-countdown").textContent = diffDays;
+
+      document.getElementById("hud-pct").textContent = `${pct}%`;
+      document.getElementById("hud-days").textContent = `${doneCount} / 75`;
+      document.getElementById("hud-countdown").textContent = `${diffDays} ${appState.lang === "te" ? "రోజులు" : "Days"}`;
+
+      initDaySelector();
+      renderTodayView();
+      updateWelcomeAndStrategy();
+      renderPlanList();
+    }
+
+    function renderTodayView() {
+      const t = I18N[appState.lang];
+      const item = SCHEDULE_DATA.find(d => d.day === appState.selectedDay) || SCHEDULE_DATA[0];
+      const isDone = appState.completedDays.includes(item.day);
+
+      const subj = appState.lang === "te" ? item.subjectsTe : item.subjects;
+      const tops = appState.lang === "te" ? item.topicsTe : item.topics;
+
+      document.getElementById("day-selector").value = item.day;
+      document.getElementById("today-duration-badge").textContent = item.duration;
+      document.getElementById("today-subjects").textContent = subj;
+      document.getElementById("today-remarks").textContent = item.remarks;
+      document.getElementById("day-note-input").value = appState.notes[item.day] || "";
+
+      document.getElementById("today-topics").innerHTML = tops.map(tp =>
+        `<div class="flex items-start gap-2.5">
+          <span class="mt-1.5 w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+          <span>${tp}</span>
+        </div>`
+      ).join("");
+
+      const btn = document.getElementById("today-complete-btn");
+      if (isDone) {
+        btn.textContent = t.completedCheck;
+        btn.className = "px-4 py-2 rounded-xl text-xs font-extrabold transition shadow-sm bg-emerald-600 text-white";
+      } else {
+        btn.textContent = t.markCompleted;
+        btn.className = "px-4 py-2 rounded-xl text-xs font-extrabold transition shadow-sm bg-amber-500 hover:bg-amber-400 text-slate-950";
+      }
+
+      // Sync HUD content
+      document.getElementById("hud-day-badge").textContent = `DAY ${item.day} • ${item.displayDate.toUpperCase()} (${item.duration})`;
+      document.getElementById("hud-subjects").textContent = subj;
+      document.getElementById("hud-remarks").textContent = `${t.targetRemarks}: ${item.remarks}`;
+      document.getElementById("hud-topics").innerHTML = tops.map(tp => `<div>• ${tp}</div>`).join("");
+
+      const hudPill = document.getElementById("hud-status-pill");
+      const hudBtn = document.getElementById("hud-complete-btn");
+      if (isDone) {
+        hudPill.textContent = t.completedCheck;
+        hudPill.className = "text-xs font-bold text-emerald-400";
+        hudBtn.textContent = t.completedCheck;
+      } else {
+        hudPill.textContent = appState.lang === "te" ? "స్థితి: పెండింగ్" : "Status: Pending";
+        hudPill.className = "text-xs font-bold text-amber-400";
+        hudBtn.textContent = t.markDone;
+      }
+    }
+
+    // =========================================================================
+    // 11. STUDY BLOCK TIMER (90m / 60m / 30m)
+    // =========================================================================
+    let timerSeconds = 90 * 60;
+    let timerInterval = null;
+    let timerRunning = false;
+
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      const str = formatMMSS(timerSeconds);
+      document.getElementById("timer-display").textContent = str;
+      document.getElementById("hud-study-timer").textContent = str;
+    }
+
+    function setTimerPreset(mins, label) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerSeconds = mins * 60;
+      document.getElementById("timer-block-label").textContent = label;
+      document.getElementById("timer-start-btn").textContent = I18N[appState.lang].startTimer;
+      document.getElementById("timer-status-text").textContent = `${mins} mins preset ready`;
+      updateTimerUI();
+    }
+
+    function toggleTimer() {
+      const t = I18N[appState.lang];
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        document.getElementById("timer-start-btn").textContent = t.resumeTimer;
+        document.getElementById("timer-status-text").textContent = t.timerPaused;
+      } else {
+        timerRunning = true;
+        document.getElementById("timer-start-btn").textContent = t.pauseTimer;
+        document.getElementById("timer-status-text").textContent = t.timerActive;
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            document.getElementById("timer-start-btn").textContent = t.startTimer;
+            document.getElementById("timer-status-text").textContent = t.timerDone;
+            showToast(t.timerDone);
+            speakText(t.timerDone);
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      const t = I18N[appState.lang];
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerSeconds = 90 * 60;
+      document.getElementById("timer-block-label").textContent = "Block 1: GS (90m)";
+      document.getElementById("timer-start-btn").textContent = t.startTimer;
+      document.getElementById("timer-status-text").textContent = t.timerReady;
+      updateTimerUI();
+    }
+
+    // =========================================================================
+    // 12. 75-DAY FULL SCHEDULE LIST
+    // =========================================================================
+    function renderPlanList() {
+      const t = I18N[appState.lang];
+      const query = (document.getElementById("plan-search")?.value || "").toLowerCase();
+      const filter = document.getElementById("plan-filter")?.value || "all";
+      const container = document.getElementById("plan-list");
+      if (!container) return;
+
+      const filtered = SCHEDULE_DATA.filter(item => {
+        const isDone = appState.completedDays.includes(item.day);
+        if (filter === "completed" && !isDone) return false;
+        if (filter === "pending" && isDone) return false;
+        if (filter === "phase1" && item.phase !== "phase1") return false;
+        if (filter === "phase2" && item.phase !== "phase2") return false;
+        if (filter === "phase3" && item.phase !== "phase3") return false;
+
+        if (!query) return true;
+        const blob = `day ${item.day} ${item.displayDate} ${item.subjects} ${item.subjectsTe} ${item.topics.join(" ")} ${item.topicsTe.join(" ")} ${item.remarks}`.toLowerCase();
+        return blob.includes(query);
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl p-8 text-center text-sm text-slate-500 border border-slate-200 dark:border-slate-800">No matching days found.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const isDone = appState.completedDays.includes(item.day);
+        const subj = appState.lang === "te" ? item.subjectsTe : item.subjects;
+        const tops = appState.lang === "te" ? item.topicsTe : item.topics;
+        return `
+          <div class="bg-white dark:bg-slate-900 border ${isDone ? "border-emerald-500/40" : "border-slate-200 dark:border-slate-800"} rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1.5 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-[#1B365D] text-white text-xs font-mono font-bold">S.no ${item.day}</span>
+                <span class="text-xs font-bold text-slate-500 dark:text-slate-400">${item.displayDate}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400">${item.remarks}</span>
+              </div>
+              <h3 class="font-extrabold text-sm sm:text-base">${subj}</h3>
+              <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1 pt-1">
+                ${tops.map(tp => `<li>• ${tp}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800">
+              <button onclick="toggleDayStatus(${item.day})" class="px-4 py-2 rounded-xl text-xs font-extrabold transition ${isDone ? "bg-emerald-600 text-white" : "bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950"}">
+                ${isDone ? t.completedCheck : t.markDone}
+              </button>
+              <button onclick="selectDay(${item.day}); switchTab('today')" class="text-[11px] font-bold text-amber-600 dark:text-amber-400 hover:underline">
+                ${t.openInFocus}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 13. MOCK TEST ENGINE (WITH APPSC -0.33 NEGATIVE MARKING)
+    // =========================================================================
+    let activeMock = null;
+    let currentQIdx = 0;
+    let userResponses = [];
+    let mockTimerInt = null;
+    let mockRemainingSec = 0;
+
+    function renderMockHub() {
+      const t = I18N[appState.lang];
+      document.getElementById("mock-hub").classList.remove("hidden");
+      document.getElementById("mock-runner").classList.add("hidden");
+      document.getElementById("mock-results").classList.add("hidden");
+
+      const attempted = Object.keys(appState.mockScores).length;
+      document.getElementById("mock-attempted-count").textContent = `${attempted} / ${MOCK_TESTS.length}`;
+
+      document.getElementById("mock-cards-grid").innerHTML = MOCK_TESTS.map(m => {
+        const prev = appState.mockScores[m.id];
+        const mTitle = appState.lang === "te" ? m.titleTe : m.title;
+        const mSub = appState.lang === "te" ? m.subtitleTe : m.subtitle;
+        return `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-400 text-xs font-bold">${m.questions.length} MCQs • ${m.durationMins} Mins</span>
+                ${prev ? `<span class="text-xs font-mono font-extrabold text-emerald-600 dark:text-emerald-400">Best: ${prev.net} / ${m.questions.length}</span>` : `<span class="text-xs text-slate-400">Not Attempted</span>`}
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold mt-2.5">${mTitle}</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${mSub}</p>
+            </div>
+            <button onclick="startMockTest('${m.id}')" class="w-full py-2.5 rounded-xl bg-[#1B365D] hover:bg-blue-900 text-white text-xs font-extrabold transition">
+              ${prev ? t.reattemptMock : t.startMock}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function startMockTest(mockId) {
+      activeMock = MOCK_TESTS.find(m => m.id === mockId);
+      if (!activeMock) return;
+      currentQIdx = 0;
+      userResponses = new Array(activeMock.questions.length).fill(null);
+      mockRemainingSec = activeMock.durationMins * 60;
+
+      document.getElementById("mock-hub").classList.add("hidden");
+      document.getElementById("mock-results").classList.add("hidden");
+      document.getElementById("mock-runner").classList.remove("hidden");
+      document.getElementById("runner-title").textContent = appState.lang === "te" ? activeMock.titleTe : activeMock.title;
+
+      clearInterval(mockTimerInt);
+      document.getElementById("runner-timer").textContent = formatMMSS(mockRemainingSec);
+      mockTimerInt = setInterval(() => {
+        if (mockRemainingSec > 0) {
+          mockRemainingSec--;
+          document.getElementById("runner-timer").textContent = formatMMSS(mockRemainingSec);
+        } else {
+          submitMockTest();
+        }
+      }, 1000);
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const t = I18N[appState.lang];
+      const total = activeMock.questions.length;
+      const qObj = activeMock.questions[currentQIdx];
+      document.getElementById("runner-progress-text").textContent = `Question ${currentQIdx + 1} of ${total}`;
+      document.getElementById("q-tag").textContent = qObj.tag;
+      document.getElementById("q-text").textContent = `${currentQIdx + 1}. ${qObj.q}`;
+
+      const selectedOpt = userResponses[currentQIdx];
+      document.getElementById("q-options").innerHTML = qObj.options.map((opt, idx) => {
+        const isSel = selectedOpt === idx;
+        return `
+          <button onclick="selectOption(${idx})" class="w-full text-left p-3.5 rounded-xl border text-sm font-medium transition flex items-center gap-3 ${isSel ? "border-amber-500 bg-amber-500/15 font-bold" : "border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"}">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${isSel ? "bg-amber-500 text-slate-950" : "bg-slate-100 dark:bg-slate-800"}">${String.fromCharCode(65 + idx)}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("q-palette").innerHTML = activeMock.questions.map((_, i) => {
+        const answered = userResponses[i] !== null;
+        const isCurr = i === currentQIdx;
+        return `
+          <button onclick="jumpToQuestion(${i})" class="h-9 rounded-lg text-xs font-mono font-bold transition ${isCurr ? "ring-2 ring-amber-500" : ""} ${answered ? "bg-emerald-500 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"}">
+            ${i + 1}
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("btn-prev-q").disabled = currentQIdx === 0;
+      document.getElementById("btn-next-q").textContent = currentQIdx === total - 1 ? t.finishQ : t.nextQ;
+    }
+
+    function selectOption(optIdx) {
+      userResponses[currentQIdx] = optIdx;
+      renderQuestion();
+    }
+
+    function clearCurrentResponse() {
+      userResponses[currentQIdx] = null;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentQIdx > 0) {
+        currentQIdx--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentQIdx < activeMock.questions.length - 1) {
+        currentQIdx++;
+        renderQuestion();
+      } else {
+        submitMockTest();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      currentQIdx = idx;
+      renderQuestion();
+    }
+
+    function submitMockTest() {
+      clearInterval(mockTimerInt);
+      let correct = 0, wrong = 0, skipped = 0;
+
+      activeMock.questions.forEach((q, idx) => {
+        const resp = userResponses[idx];
+        if (resp === null) skipped++;
+        else if (resp === q.ans) correct++;
+        else wrong++;
+      });
+
+      const netScore = Number((correct * 1 - wrong * (1 / 3)).toFixed(2));
+      const attempted = correct + wrong;
+      const acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+      appState.mockScores[activeMock.id] = { net: netScore, correct, wrong, skipped, acc };
+      saveState();
+
+      document.getElementById("mock-runner").classList.add("hidden");
+      document.getElementById("mock-results").classList.remove("hidden");
+
+      document.getElementById("res-title").textContent = appState.lang === "te" ? activeMock.titleTe : activeMock.title;
+      document.getElementById("res-net").textContent = `${netScore} / ${activeMock.questions.length}`;
+      document.getElementById("res-correct").textContent = correct;
+      document.getElementById("res-wrong").textContent = wrong;
+      document.getElementById("res-skipped").textContent = skipped;
+      document.getElementById("res-acc").textContent = `${acc}%`;
+
+      speakText(appState.lang === "te"
+        ? `రూప, మీ మాక్ టెస్ట్ ఫలితం సిద్ధంగా ఉంది. మీ నెట్ స్కోర్ ${netScore}, ఖచ్చితత్వం ${acc} శాతం.`
+        : `Rupa, your mock test scorecard is ready. Your net score is ${netScore} with ${acc} percent accuracy.`
+      );
+
+      document.getElementById("res-explanations").innerHTML = activeMock.questions.map((q, idx) => {
+        const resp = userResponses[idx];
+        const isRight = resp === q.ans;
+        const isSkip = resp === null;
+        const statusBadge = isSkip
+          ? `<span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-xs font-bold">Skipped (0)</span>`
+          : isRight
+          ? `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold">Correct (+1.00)</span>`
+          : `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-bold">Wrong (-0.33)</span>`;
+
+        return `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-amber-600 dark:text-amber-400">Q${idx + 1} • ${q.tag}</span>
+              ${statusBadge}
+            </div>
+            <p class="text-sm font-bold">${q.q}</p>
+            <div class="text-xs space-y-1">
+              <div class="text-emerald-600 dark:text-emerald-400 font-bold">Correct Answer: ${String.fromCharCode(65 + q.ans)}. ${q.options[q.ans]}</div>
+              ${!isSkip && !isRight ? `<div class="text-rose-600 dark:text-rose-400 font-semibold">Your Answer: ${String.fromCharCode(65 + resp)}. ${q.options[resp]}</div>` : ""}
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl"><strong>Explanation:</strong> ${q.exp}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function closeMockResults() {
+      renderMockHub();
+    }
+
+    // =========================================================================
+    // 14. BOOKLIST RENDERING
+    // =========================================================================
+    function renderBooks() {
+      document.getElementById("books-grid").innerHTML = BOOKS_DATA.map(cat => `
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h4 class="font-extrabold text-base">${appState.lang === "te" ? cat.categoryTe : cat.category}</h4>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 text-[11px] font-bold shrink-0">${cat.tag}</span>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+            ${cat.books.map(b => `<li class="flex items-start gap-2"><span class="text-amber-500 font-bold">•</span><span>${b}</span></li>`).join("")}
+          </ul>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 15. ALWAYS-ON SCREEN HUD, WAKE LOCK & FILE DOWNLOAD
+    // =========================================================================
+    function downloadAppFile() {
+      try {
+        const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Rupa_APPSC_Group2_EO_Prep_Tracker.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("Downloading Rupa_APPSC_Group2_EO_Prep_Tracker.html...");
+      } catch (e) {
+        showToast("Use the editor's Download icon at the top right.");
+      }
+    }
+
+    let wakeLockSentinel = null;
+    let hudClockInt = null;
+
+    async function requestWakeLock() {
+      try {
+        if ("wakeLock" in navigator) {
+          wakeLockSentinel = await navigator.wakeLock.request("screen");
+          document.getElementById("hud-wakelock-badge").textContent = "Screen Awake Locked ✓";
+        } else {
+          document.getElementById("hud-wakelock-badge").textContent = "Always-On View";
+        }
+      } catch (e) {
+        document.getElementById("hud-wakelock-badge").textContent = "Always-On View";
+      }
+    }
+
+    function updateHUDClock() {
+      const now = new Date();
+      document.getElementById("hud-live-date").textContent = now.toLocaleDateString("en-US", {
+        weekday: "long", year: "numeric", month: "short", day: "numeric"
+      }).toUpperCase();
+      document.getElementById("hud-live-clock").textContent = now.toLocaleTimeString("en-US", {
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
+      });
+    }
+
+    function openHUD() {
+      document.getElementById("hud-overlay").classList.remove("hidden");
+      updateHUDClock();
+      hudClockInt = setInterval(updateHUDClock, 1000);
+      requestWakeLock();
+    }
+
+    function closeHUD() {
+      document.getElementById("hud-overlay").classList.add("hidden");
+      clearInterval(hudClockInt);
+      if (wakeLockSentinel) {
+        wakeLockSentinel.release().catch(() => {});
+        wakeLockSentinel = null;
+      }
+    }
+
+    // =========================================================================
+    // 16. INITIALIZE APP ON LOAD
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      applyTheme();
+      applyLanguage();
+      renderBooks();
+      renderAllProgress();
+      switchTab("today");
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.getVoices();
+      }
+    });
+  </script>
+</body>
+</html>
